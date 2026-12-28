@@ -83,15 +83,48 @@ class CompressionWorker(
                 workDataOf(
                     KEY_PROGRESS_CURRENT to index,
                     KEY_PROGRESS_TOTAL to items.size,
-                    KEY_PROGRESS_NAME to item.displayName
+                    KEY_PROGRESS_NAME to item.displayName,
+                    KEY_PROGRESS_FILE_PCT to 0
                 )
             )
 
+            var lastReportedPct = -1
+            val fileStartMs = System.currentTimeMillis()
+            val reportSubProgress: (Int) -> Unit = { pct ->
+                val clamped = pct.coerceIn(0, 100)
+                if (clamped != lastReportedPct && clamped % 2 == 0) {
+                    lastReportedPct = clamped
+                    val etaSuffix = if (clamped in 4..99) {
+                        val elapsedMs = (System.currentTimeMillis() - fileStartMs).coerceAtLeast(1L)
+                        val remainSec = (((elapsedMs * (100 - clamped)) / clamped) / 1000L).coerceAtLeast(1L)
+                        if (remainSec >= 60) {
+                            " • ±${remainSec / 60}m ${remainSec % 60}d"
+                        } else {
+                            " • ±${remainSec}d"
+                        }
+                    } else {
+                        ""
+                    }
+                    val label = "${item.displayName} ($clamped%$etaSuffix)"
+                    setForegroundAsync(
+                        createForegroundInfo(index, items.size, "Mengompres $label")
+                    )
+                    setProgressAsync(
+                        workDataOf(
+                            KEY_PROGRESS_CURRENT to index,
+                            KEY_PROGRESS_TOTAL to items.size,
+                            KEY_PROGRESS_NAME to label,
+                            KEY_PROGRESS_FILE_PCT to clamped
+                        )
+                    )
+                }
+            }
+
             val result = when (item.mediaType) {
                 MediaType.IMAGE -> imageCompressor.compress(item, mode, stagingDir)
-                MediaType.VIDEO -> videoCompressor.compress(item, mode, stagingDir)
-                MediaType.AUDIO -> audioCompressor.compress(item, mode, stagingDir)
-                MediaType.PDF -> pdfCompressor.compress(item, mode, stagingDir)
+                MediaType.VIDEO -> videoCompressor.compress(item, mode, stagingDir, onProgress = reportSubProgress)
+                MediaType.AUDIO -> audioCompressor.compress(item, mode, stagingDir, onProgress = reportSubProgress)
+                MediaType.PDF -> pdfCompressor.compress(item, mode, stagingDir, onProgress = reportSubProgress)
                 MediaType.DOCUMENT -> documentCompressor.compress(item, mode, stagingDir)
                 MediaType.ARCHIVE -> archiveCompressor.compress(item, mode, stagingDir)
                 MediaType.UNSUPPORTED -> null
@@ -203,6 +236,7 @@ class CompressionWorker(
         const val KEY_PROGRESS_CURRENT = "key_progress_current"
         const val KEY_PROGRESS_TOTAL = "key_progress_total"
         const val KEY_PROGRESS_NAME = "key_progress_name"
+        const val KEY_PROGRESS_FILE_PCT = "key_progress_file_pct"
 
         const val KEY_TOTAL_BEFORE = "key_total_before"
         const val KEY_TOTAL_AFTER = "key_total_after"

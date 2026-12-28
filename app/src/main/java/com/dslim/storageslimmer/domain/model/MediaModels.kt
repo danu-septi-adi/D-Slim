@@ -39,12 +39,12 @@ enum class CompressionMode(
         pdfJpegQuality = 80,
         docImageQuality = 82,
         docMaxImageDim = 1920,
-        estimatedSavingRatioImage = 0.42,
-        estimatedSavingRatioVideo = 0.48,
-        estimatedSavingRatioAudio = 0.65,
-        estimatedSavingRatioPdf = 0.45,
-        estimatedSavingRatioDocument = 0.35,
-        estimatedSavingRatioArchive = 0.30
+        estimatedSavingRatioImage = 0.50,
+        estimatedSavingRatioVideo = 0.45,
+        estimatedSavingRatioAudio = 0.35,
+        estimatedSavingRatioPdf = 0.25,
+        estimatedSavingRatioDocument = 0.30,
+        estimatedSavingRatioArchive = 0.28
     ),
     MAX_SAVER(
         label = "Hemat Maksimal",
@@ -56,16 +56,16 @@ enum class CompressionMode(
         pdfJpegQuality = 65,
         docImageQuality = 70,
         docMaxImageDim = 1280,
-        estimatedSavingRatioImage = 0.60,
-        estimatedSavingRatioVideo = 0.65,
-        estimatedSavingRatioAudio = 0.78,
-        estimatedSavingRatioPdf = 0.65,
-        estimatedSavingRatioDocument = 0.52,
-        estimatedSavingRatioArchive = 0.55
+        estimatedSavingRatioImage = 0.72,
+        estimatedSavingRatioVideo = 0.68,
+        estimatedSavingRatioAudio = 0.48,
+        estimatedSavingRatioPdf = 0.40,
+        estimatedSavingRatioDocument = 0.46,
+        estimatedSavingRatioArchive = 0.42
     ),
     ULTRA_MAX(
         label = "Ultra Maksimal",
-        description = "Ukuran ekstrem (Foto MB→KB WebP 45%/1280px, Video GB→MB HEVC 720p, AAC 64 kbps, PDF 80 DPI)",
+        description = "Ukuran ekstrem (Foto MB ke KB WebP 45%/1280px, Video GB ke MB HEVC 720p, AAC 64 kbps, PDF 80 DPI)",
         photoWebpQuality = 45,
         videoMaxHeight = 720,
         audioBitrateBps = 64_000,
@@ -73,12 +73,12 @@ enum class CompressionMode(
         pdfJpegQuality = 45,
         docImageQuality = 48,
         docMaxImageDim = 800,
-        estimatedSavingRatioImage = 0.90,
+        estimatedSavingRatioImage = 0.94,
         estimatedSavingRatioVideo = 0.86,
-        estimatedSavingRatioAudio = 0.85,
-        estimatedSavingRatioPdf = 0.82,
-        estimatedSavingRatioDocument = 0.72,
-        estimatedSavingRatioArchive = 0.65
+        estimatedSavingRatioAudio = 0.60,
+        estimatedSavingRatioPdf = 0.52,
+        estimatedSavingRatioDocument = 0.62,
+        estimatedSavingRatioArchive = 0.58
     )
 }
 

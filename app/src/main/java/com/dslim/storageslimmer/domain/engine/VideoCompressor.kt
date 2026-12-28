@@ -1,26 +1,32 @@
 package com.dslim.storageslimmer.domain.engine
 
 import android.content.Context
+import android.media.MediaExtractor
+import android.media.MediaFormat
+import android.os.Handler
+import android.os.Looper
 import androidx.annotation.OptIn
 import androidx.media3.common.MediaItem as Media3Item
 import androidx.media3.common.MimeTypes
+import androidx.media3.common.util.Clock
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.effect.Presentation
 import androidx.media3.transformer.Composition
+import androidx.media3.transformer.DefaultAssetLoaderFactory
+import androidx.media3.transformer.DefaultDecoderFactory
+import androidx.media3.transformer.DefaultEncoderFactory
 import androidx.media3.transformer.EditedMediaItem
+import androidx.media3.transformer.EditedMediaItemSequence
 import androidx.media3.transformer.Effects
 import androidx.media3.transformer.ExportException
 import androidx.media3.transformer.ExportResult
 import androidx.media3.transformer.ProgressHolder
-import androidx.media3.transformer.TransformationRequest
 import androidx.media3.transformer.Transformer
 import com.dslim.storageslimmer.domain.model.CompressionMode
 import com.dslim.storageslimmer.domain.model.CompressionResult
 import com.dslim.storageslimmer.domain.model.CompressionStatus
 import com.dslim.storageslimmer.domain.model.MediaItem
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -28,16 +34,19 @@ import kotlin.coroutines.resume
 
 /**
  * Engine kompresi video hardware-accelerated menggunakan AndroidX Media3 Transformer.
- * Re-encode video ke H.265/HEVC (MediaCodec) agar cepat, hemat baterai, dan tidak overheat.
- *
- * Catatan perbandingan dengan FFmpegKit:
- * - Media3 Transformer (rekomendasi utama MVP): Ukuran APK kecil, akselerasi hardware GPU/VPU,
- *   integrasi native Scoped Storage Uri.
- * - FFmpegKit (opsional): Mendukung kontrol CRF manual (`-c:v libx265 -crf 23 -c:a copy`),
- *   namun berbasis software encoding (lebih lambat, lebih panas, boros baterai) dan ukuran APK besar.
+ * Re-encode video ke H.265/HEVC (MediaCodec) dengan fallback otomatis ke H.264,
+ * fallback software decoder (untuk video 10-bit HDR / .MOV di chipset budget),
+ * serta OpenGL HDR-to-SDR tone mapping agar kompatibel di sebanyak mungkin perangkat Android.
  */
 @OptIn(UnstableApi::class)
 class VideoCompressor(private val context: Context) {
+
+    private data class AttemptSpec(
+        val label: String,
+        val videoMime: String,
+        val useResizeEffect: Boolean,
+        val hdrMode: Int
+    )
 
     suspend fun compress(
         item: MediaItem,
@@ -50,21 +59,79 @@ class VideoCompressor(private val context: Context) {
         val outName = MetadataHelper.buildOutputFileName(item.displayName, "mp4")
         val tempOutput = File(stagingDir, "${System.nanoTime()}_$outName")
 
-        val exportSuccess = withContext(Dispatchers.Main) {
-            runTransformer(item, mode, tempOutput, onProgress)
+        val shouldResize = mode == CompressionMode.MAX_SAVER || mode == CompressionMode.ULTRA_MAX
+        val audioAlreadyAac = isAudioAlreadyAac(item)
+        val attempts = listOf(
+            // 1. Tercepat: HEVC native (tanpa overhead OpenGL tone-map untuk video SDR biasa)
+            AttemptSpec(
+                label = "HEVC+Fast",
+                videoMime = MimeTypes.VIDEO_H265,
+                useResizeEffect = shouldResize,
+                hdrMode = Composition.HDR_MODE_KEEP_HDR
+            ),
+            // 2. Fallback HDR: HEVC + HDR-to-SDR tone mapping
+            AttemptSpec(
+                label = "HEVC+ToneMap",
+                videoMime = MimeTypes.VIDEO_H265,
+                useResizeEffect = shouldResize,
+                hdrMode = Composition.HDR_MODE_TONE_MAP_HDR_TO_SDR_USING_OPEN_GL
+            ),
+            // 3. Fallback codec: H.264 (didukung 99.9% encoder Android) + HDR-to-SDR
+            AttemptSpec(
+                label = "H264+ToneMap",
+                videoMime = MimeTypes.VIDEO_H264,
+                useResizeEffect = shouldResize,
+                hdrMode = Composition.HDR_MODE_TONE_MAP_HDR_TO_SDR_USING_OPEN_GL
+            ),
+            // 4. Fallback aman tanpa efek resize (mengatasi batasan alignment encoder lama/budget)
+            AttemptSpec(
+                label = "H264+Safe",
+                videoMime = MimeTypes.VIDEO_H264,
+                useResizeEffect = false,
+                hdrMode = Composition.HDR_MODE_TONE_MAP_HDR_TO_SDR_USING_OPEN_GL
+            )
+        )
+
+        var lastError: Throwable? = null
+        var succeeded = false
+
+        for (spec in attempts) {
+            if (tempOutput.exists()) tempOutput.delete()
+            val result = withContext(Dispatchers.Main) {
+                runTransformer(item, mode, tempOutput, spec, audioAlreadyAac, onProgress)
+            }
+            if (result.isSuccess) {
+                succeeded = true
+                break
+            }
+            lastError = result.exceptionOrNull()
+            // Fast-fail jika decoder hardware/software perangkat memang menolak 10-bit HDR
+            val msg = lastError?.localizedMessage.orEmpty()
+            if (msg.contains("hev1.08", ignoreCase = true) && msg.contains("color-transfer=7", ignoreCase = true)) {
+                break
+            }
         }
 
         return withContext(Dispatchers.IO) {
             when {
-                exportSuccess.isFailure -> {
+                !succeeded -> {
                     tempOutput.delete()
+                    val rawMsg = lastError?.localizedMessage.orEmpty()
+                    val friendlyMsg = if (
+                        rawMsg.contains("c2.unisoc.hevc.decoder", ignoreCase = true) ||
+                        rawMsg.contains("hev1.08", ignoreCase = true) ||
+                        rawMsg.contains("color-transfer=7", ignoreCase = true)
+                    ) {
+                        "Codec perangkat ini belum mendukung decode video 10-bit HDR (file asli tetap aman)."
+                    } else {
+                        rawMsg.ifBlank { "Gagal melakukan transcode video." }
+                    }
                     CompressionResult(
                         item = item,
                         originalSizeBytes = item.sizeBytes,
                         compressedSizeBytes = item.sizeBytes,
                         status = CompressionStatus.FAILED,
-                        errorMessage = exportSuccess.exceptionOrNull()?.localizedMessage
-                            ?: "Gagal melakukan transcode video ke HEVC."
+                        errorMessage = friendlyMsg
                     )
                 }
 
@@ -76,7 +143,7 @@ class VideoCompressor(private val context: Context) {
                         originalSizeBytes = item.sizeBytes,
                         compressedSizeBytes = item.sizeBytes,
                         status = CompressionStatus.SKIPPED_LARGER,
-                        errorMessage = "Hasil video HEVC tidak lebih kecil dari file asli."
+                        errorMessage = "Hasil kompresi video tidak lebih kecil dari file asli."
                     )
                 }
 
@@ -93,20 +160,56 @@ class VideoCompressor(private val context: Context) {
         }
     }
 
+    private fun isAudioAlreadyAac(item: MediaItem): Boolean {
+        val extractor = MediaExtractor()
+        return try {
+            extractor.setDataSource(context, item.uri, null)
+            for (i in 0 until extractor.trackCount) {
+                val format = extractor.getTrackFormat(i)
+                val mime = format.getString(MediaFormat.KEY_MIME).orEmpty()
+                if (mime.startsWith("audio/")) {
+                    return mime.equals(MimeTypes.AUDIO_AAC, ignoreCase = true)
+                }
+            }
+            false
+        } catch (_: Exception) {
+            false
+        } finally {
+            runCatching { extractor.release() }
+        }
+    }
+
     private suspend fun runTransformer(
         item: MediaItem,
         mode: CompressionMode,
         outputFile: File,
+        spec: AttemptSpec,
+        audioAlreadyAac: Boolean,
         onProgress: (Int) -> Unit
     ): Result<ExportResult> = suspendCancellableCoroutine { cont ->
-        val transformationRequest = TransformationRequest.Builder()
-            .setVideoMimeType(MimeTypes.VIDEO_H265)
-            // Audio diset ke AAC (jika perlu remux/copy murni, gunakan FFmpegKit -c:a copy)
-            .setAudioMimeType(MimeTypes.AUDIO_AAC)
+        val decoderFactory = DefaultDecoderFactory.Builder(context)
+            .setEnableDecoderFallback(true)
             .build()
 
-        val transformer = Transformer.Builder(context)
-            .setTransformationRequest(transformationRequest)
+        val assetLoaderFactory = DefaultAssetLoaderFactory(
+            context,
+            decoderFactory,
+            Clock.DEFAULT
+        )
+
+        val encoderFactory = DefaultEncoderFactory.Builder(context)
+            .setEnableFallback(true)
+            .build()
+
+        val transformerBuilder = Transformer.Builder(context)
+            .setVideoMimeType(spec.videoMime)
+            .setAssetLoaderFactory(assetLoaderFactory)
+            .setEncoderFactory(encoderFactory)
+        // Skip re-encode audio jika track audio sudah AAC agar lebih cepat & hemat CPU
+        if (!audioAlreadyAac) {
+            transformerBuilder.setAudioMimeType(MimeTypes.AUDIO_AAC)
+        }
+        val transformer = transformerBuilder
             .addListener(object : Transformer.Listener {
                 override fun onCompleted(composition: Composition, exportResult: ExportResult) {
                     onProgress(100)
@@ -124,7 +227,7 @@ class VideoCompressor(private val context: Context) {
             .build()
 
         val media3Item = Media3Item.fromUri(item.uri)
-        val videoEffects = if (mode == CompressionMode.MAX_SAVER || mode == CompressionMode.ULTRA_MAX) {
+        val videoEffects = if (spec.useResizeEffect) {
             listOf(Presentation.createForHeight(mode.videoMaxHeight))
         } else {
             emptyList()
@@ -134,11 +237,15 @@ class VideoCompressor(private val context: Context) {
             .setEffects(Effects(emptyList(), videoEffects))
             .build()
 
-        transformer.start(editedMediaItem, outputFile.absolutePath)
+        val composition = Composition.Builder(EditedMediaItemSequence(editedMediaItem))
+            .setHdrMode(spec.hdrMode)
+            .build()
 
-        // Polling progres sederhana selama transformer aktif
+        transformer.start(composition, outputFile.absolutePath)
+
+        // Polling progres real-time selama transformer aktif
         val progressHolder = ProgressHolder()
-        val handler = android.os.Handler(android.os.Looper.getMainLooper())
+        val handler = Handler(Looper.getMainLooper())
         val progressRunnable = object : Runnable {
             override fun run() {
                 if (!cont.isActive) return

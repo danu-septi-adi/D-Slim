@@ -37,7 +37,9 @@ import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.RateReview
 import androidx.compose.material.icons.filled.Speed
+import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Button
@@ -58,7 +60,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -76,6 +80,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -83,11 +88,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.dslim.storageslimmer.BuildConfig
 import com.dslim.storageslimmer.R
 import com.dslim.storageslimmer.domain.model.CompressionMode
+import com.dslim.storageslimmer.domain.updater.GitHubUpdater
+import com.dslim.storageslimmer.domain.updater.ReleaseInfo
 import com.dslim.storageslimmer.domain.util.FormatUtils
 import com.dslim.storageslimmer.ui.viewmodel.DashboardUiState
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 private val ButtonShape = RoundedCornerShape(14.dp)
 private val CardShape = RoundedCornerShape(22.dp)
@@ -133,6 +142,14 @@ fun DashboardScreen(
     val targetBounds = remember { mutableStateMapOf<Int, Rect>() }
     var rootHeightPx by remember { mutableFloatStateOf(0f) }
     val density = LocalDensity.current
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+
+    var isCheckingUpdate by remember { mutableStateOf(false) }
+    var isDownloadingUpdate by remember { mutableStateOf(false) }
+    var downloadPercent by remember { mutableIntStateOf(0) }
+    var availableRelease by remember { mutableStateOf<ReleaseInfo?>(null) }
+    var updateStatusMessage by remember { mutableStateOf<String?>(null) }
 
     // Auto-scroll smoothly whenever the spotlight step changes so the target is NEVER cut off
     LaunchedEffect(showInteractiveTutorial, tutorialStep) {
@@ -239,18 +256,87 @@ fun DashboardScreen(
                         }
                     }
 
-                    IconButton(
-                        onClick = onOpenTutorial,
-                        modifier = Modifier
-                            .size(42.dp)
-                            .clip(CircleShape)
-                            .background(Color.White.copy(alpha = 0.14f))
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.HelpOutline,
-                            contentDescription = stringResource(R.string.cd_guide),
-                            tint = Color.White
-                        )
+                        // GitHub Repo / Star Button
+                        IconButton(
+                            onClick = { GitHubUpdater.openRepoInBrowser(context) },
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(CircleShape)
+                                .background(Color.White.copy(alpha = 0.14f))
+                        ) {
+                            Icon(
+                                painter = painterResource(id = R.drawable.ic_github),
+                                contentDescription = stringResource(R.string.cd_github_repo),
+                                tint = Color.White,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+
+                        // GitHub Releases Auto-Updater Button
+                        IconButton(
+                            enabled = !isCheckingUpdate && !isDownloadingUpdate,
+                            onClick = {
+                                scope.launch {
+                                    isCheckingUpdate = true
+                                    val result = GitHubUpdater.checkLatestRelease()
+                                    isCheckingUpdate = false
+                                    result.onSuccess { release ->
+                                        if (release.isUpdateAvailable) {
+                                            availableRelease = release
+                                        } else {
+                                            updateStatusMessage = context.getString(
+                                                R.string.update_up_to_date,
+                                                BuildConfig.VERSION_NAME
+                                            )
+                                        }
+                                    }.onFailure { err ->
+                                        updateStatusMessage = context.getString(
+                                            R.string.update_error,
+                                            err.localizedMessage ?: "Network error"
+                                        )
+                                    }
+                                }
+                            },
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(CircleShape)
+                                .background(Color.White.copy(alpha = 0.14f))
+                        ) {
+                            if (isCheckingUpdate) {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(18.dp),
+                                    strokeWidth = 2.dp,
+                                    color = BrandPeach
+                                )
+                            } else {
+                                Icon(
+                                    imageVector = Icons.Default.SystemUpdate,
+                                    contentDescription = stringResource(R.string.cd_check_update),
+                                    tint = Color.White,
+                                    modifier = Modifier.size(19.dp)
+                                )
+                            }
+                        }
+
+                        // Guide / Tutorial Button
+                        IconButton(
+                            onClick = onOpenTutorial,
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(CircleShape)
+                                .background(Color.White.copy(alpha = 0.14f))
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.HelpOutline,
+                                contentDescription = stringResource(R.string.cd_guide),
+                                tint = Color.White,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
                     }
                 }
             }
@@ -654,7 +740,8 @@ fun DashboardScreen(
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         val total = uiState.progressTotal.coerceAtLeast(1)
-                        val progress = (uiState.progressCurrent.toFloat() / total.toFloat()).coerceIn(0f, 1f)
+                        val subFraction = (uiState.progressFilePercent.coerceIn(0, 100)) / 100f
+                        val progress = ((uiState.progressCurrent.toFloat() + subFraction) / total.toFloat()).coerceIn(0f, 1f)
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
@@ -757,15 +844,7 @@ fun DashboardScreen(
                 border = BorderStroke(1.dp, Color.White.copy(alpha = 0.24f)),
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White)
             ) {
-                BadgedBox(
-                    badge = {
-                        if (pendingReviewCount > 0) {
-                            Badge(containerColor = BrandOrange) { Text(pendingReviewCount.toString()) }
-                        }
-                    }
-                ) {
-                    Icon(Icons.Default.RateReview, contentDescription = null, modifier = Modifier.size(20.dp))
-                }
+                Icon(Icons.Default.RateReview, contentDescription = null, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(10.dp))
                 Text(
                     text = stringResource(R.string.btn_review, pendingReviewCount),
@@ -958,6 +1037,126 @@ fun DashboardScreen(
                     }
                 }
             }
+        }
+
+        // GitHub Release Auto-Updater Dialog (Option 2: In-App Download & Install)
+        availableRelease?.let { release ->
+            AlertDialog(
+                onDismissRequest = { if (!isDownloadingUpdate) availableRelease = null },
+                containerColor = Color(0xFF1E1A18),
+                titleContentColor = Color.White,
+                textContentColor = Color.White.copy(alpha = 0.88f),
+                title = {
+                    Text(
+                        text = stringResource(R.string.update_available_title, release.tagName),
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                },
+                text = {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            text = stringResource(R.string.update_current_version, BuildConfig.VERSION_NAME),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = BrandPeach
+                        )
+                        Text(
+                            text = release.changelog.ifBlank { stringResource(R.string.update_no_notes) },
+                            style = MaterialTheme.typography.bodySmall,
+                            maxLines = 8,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        if (isDownloadingUpdate) {
+                            Spacer(Modifier.height(4.dp))
+                            LinearProgressIndicator(
+                                progress = { (downloadPercent / 100f).coerceIn(0f, 1f) },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(6.dp)
+                                    .clip(RoundedCornerShape(4.dp)),
+                                color = BrandOrangeBright,
+                                trackColor = Color.White.copy(alpha = 0.16f)
+                            )
+                            Text(
+                                text = stringResource(R.string.update_downloading, downloadPercent),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = BrandPeach
+                            )
+                        }
+                    }
+                },
+                confirmButton = {
+                    if (release.apkDownloadUrl != null) {
+                        Button(
+                            enabled = !isDownloadingUpdate,
+                            onClick = {
+                                if (!GitHubUpdater.canInstallPackages(context)) {
+                                    GitHubUpdater.openInstallPermissionSettings(context)
+                                    updateStatusMessage = context.getString(R.string.update_allow_install)
+                                    return@Button
+                                }
+                                scope.launch {
+                                    isDownloadingUpdate = true
+                                    downloadPercent = 0
+                                    val dl = GitHubUpdater.downloadAndInstallApk(
+                                        context = context,
+                                        release = release,
+                                        onProgress = { pct -> downloadPercent = pct }
+                                    )
+                                    isDownloadingUpdate = false
+                                    dl.onSuccess {
+                                        availableRelease = null
+                                    }.onFailure { err ->
+                                        updateStatusMessage = context.getString(
+                                            R.string.update_error,
+                                            err.localizedMessage ?: "Download error"
+                                        )
+                                        availableRelease = null
+                                    }
+                                }
+                            },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = BrandOrange,
+                                contentColor = Color.White
+                            )
+                        ) {
+                            Text(stringResource(R.string.update_download_install))
+                        }
+                    }
+                },
+                dismissButton = {
+                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        TextButton(
+                            enabled = !isDownloadingUpdate,
+                            onClick = { GitHubUpdater.openRepoInBrowser(context, release.htmlUrl) }
+                        ) {
+                            Text(stringResource(R.string.update_open_release), color = BrandPeach)
+                        }
+                        TextButton(
+                            enabled = !isDownloadingUpdate,
+                            onClick = { availableRelease = null }
+                        ) {
+                            Text(stringResource(R.string.update_close), color = Color.White.copy(alpha = 0.72f))
+                        }
+                    }
+                }
+            )
+        }
+
+        // Update Status Dialog (Up-to-date / Error / Permission note)
+        updateStatusMessage?.let { statusMsg ->
+            AlertDialog(
+                onDismissRequest = { updateStatusMessage = null },
+                containerColor = Color(0xFF1E1A18),
+                titleContentColor = Color.White,
+                textContentColor = Color.White.copy(alpha = 0.88f),
+                title = { Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleMedium) },
+                text = { Text(statusMsg, style = MaterialTheme.typography.bodySmall) },
+                confirmButton = {
+                    TextButton(onClick = { updateStatusMessage = null }) {
+                        Text(stringResource(R.string.update_close), color = BrandOrangeBright)
+                    }
+                }
+            )
         }
     }
 }

@@ -39,6 +39,7 @@ data class DashboardUiState(
     val isCompressing: Boolean = false,
     val progressCurrent: Int = 0,
     val progressTotal: Int = 0,
+    val progressFilePercent: Int = 0,
     val currentFileName: String = "",
     val lastReport: SavingsReport? = null,
     val message: String? = null
@@ -189,12 +190,14 @@ class StorageSlimmerViewModel(application: Application) : AndroidViewModel(appli
                     WorkInfo.State.RUNNING -> {
                         val curr = info.progress.getInt(CompressionWorker.KEY_PROGRESS_CURRENT, 0)
                         val total = info.progress.getInt(CompressionWorker.KEY_PROGRESS_TOTAL, current.selectedItems.size)
+                        val filePct = info.progress.getInt(CompressionWorker.KEY_PROGRESS_FILE_PCT, 0)
                         val name = info.progress.getString(CompressionWorker.KEY_PROGRESS_NAME).orEmpty()
                         _uiState.update {
                             it.copy(
                                 isCompressing = true,
                                 progressCurrent = curr,
                                 progressTotal = total,
+                                progressFilePercent = filePct,
                                 currentFileName = name
                             )
                         }

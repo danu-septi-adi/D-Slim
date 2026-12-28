@@ -20,7 +20,7 @@
     <string name="mode_max_label">Hemat Maksimal</string>
     <string name="mode_max_desc">Menghemat ruang lebih banyak dengan sedikit penurunan detail halus.</string>
     <string name="mode_ultra_label">Ultra Maksimal</string>
-    <string name="mode_ultra_desc">Kompresi ekstrem: Foto MB → KB kecil &amp; Video GB → MB (720p HEVC). Cocok untuk arsip &amp; ruang hampir penuh.</string>
+    <string name="mode_ultra_desc">Kompresi ekstrem: Foto MB ke KB kecil dan Video GB ke MB (720p HEVC). Cocok untuk arsip &amp; ruang hampir penuh.</string>
 
     <string name="estimate_title">Perkiraan Penghematan</string>
     <string name="stat_file_count">Jumlah File</string>
@@ -101,4 +101,19 @@
     <string name="tut_4_title">Tinjau Sebelum Hapus Asli</string>
     <string name="tut_4_desc">Buka Tinjau &amp; Bandingkan untuk melihat foto asli vs hasil baru berdampingan lengkap dengan penghematannya.</string>
     <string name="tut_4_hi">Pilih Simpan Asli atau Hapus Asli kapan saja sesuai keinginan Anda.</string>
+
+    <!-- GitHub & Auto-Updater -->
+    <string name="cd_github_repo">Beri Star di GitHub</string>
+    <string name="cd_check_update">Cek pembaruan</string>
+    <string name="update_checking">Memeriksa GitHub Releases…</string>
+    <string name="update_available_title">Update Tersedia: %1$s</string>
+    <string name="update_up_to_date">Aplikasi sudah versi terbaru (%1$s).</string>
+    <string name="update_error">Gagal memeriksa update: %1$s</string>
+    <string name="update_downloading">Mengunduh update… %1$d%%</string>
+    <string name="update_download_install">Unduh &amp; Pasang</string>
+    <string name="update_open_release">Buka GitHub</string>
+    <string name="update_allow_install">Izinkan instalasi dari sumber ini untuk D-Slim, lalu tekan Unduh &amp; Pasang lagi.</string>
+    <string name="update_close">Tutup</string>
+    <string name="update_no_notes">Perbaikan bug dan peningkatan performa.</string>
+    <string name="update_current_version">Versi saat ini: %1$s</string>
 </resources>

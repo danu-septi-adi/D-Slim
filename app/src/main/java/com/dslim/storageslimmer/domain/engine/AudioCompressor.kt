@@ -6,8 +6,12 @@ import android.os.Looper
 import androidx.annotation.OptIn
 import androidx.media3.common.MediaItem as Media3Item
 import androidx.media3.common.MimeTypes
+import androidx.media3.common.util.Clock
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.transformer.Composition
+import androidx.media3.transformer.DefaultAssetLoaderFactory
+import androidx.media3.transformer.DefaultDecoderFactory
+import androidx.media3.transformer.DefaultEncoderFactory
 import androidx.media3.transformer.EditedMediaItem
 import androidx.media3.transformer.ExportException
 import androidx.media3.transformer.ExportResult
@@ -93,12 +97,22 @@ class AudioCompressor(private val context: Context) {
         outputFile: File,
         onProgress: (Int) -> Unit
     ): Result<ExportResult> = suspendCancellableCoroutine { cont ->
-        val transformationRequest = TransformationRequest.Builder()
-            .setAudioMimeType(targetAudioMime)
+        val decoderFactory = DefaultDecoderFactory.Builder(context)
+            .setEnableDecoderFallback(true)
+            .build()
+        val assetLoaderFactory = DefaultAssetLoaderFactory(
+            context,
+            decoderFactory,
+            Clock.DEFAULT
+        )
+        val encoderFactory = DefaultEncoderFactory.Builder(context)
+            .setEnableFallback(true)
             .build()
 
         val transformer = Transformer.Builder(context)
-            .setTransformationRequest(transformationRequest)
+            .setAudioMimeType(targetAudioMime)
+            .setAssetLoaderFactory(assetLoaderFactory)
+            .setEncoderFactory(encoderFactory)
             .addListener(object : Transformer.Listener {
                 override fun onCompleted(composition: Composition, exportResult: ExportResult) {
                     onProgress(100)
