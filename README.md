@@ -31,13 +31,11 @@ Aplikasi Android untuk mengecilkan ukuran file langsung di HP, tanpa internet da
 
 ## Kenapa saya bikin D-Slim
 
-Aplikasi ini berawal dari masalah saya sendiri.
+Awalnya dari masalah sederhana di HP sendiri. Satu HP dipakai buat semua kebutuhan: dokumen penting, foto dan video harian, chat kerjaan, sampai main game buat selingan. Lama-lama memori mulai mepet, aplikasi terasa lebih berat, dan hapus file pun serba bingung karena sebagian masih dibutuhkan.
 
-Saya lagi nganggur, uang tipis, dan HP cuma satu. HP itu dipakai buat semua hal: nyimpan CV, PDF lamaran kerja, foto KTP, chat HRD, kebutuhan harian, sampai main game buat hiburan.
+Saya yakin bukan cuma saya yang pernah mengalami ini. Dari ngecek isi storage sendiri dan ngobrol dengan beberapa orang di sekitar, penyebab terbesar memori cepat penuh hampir selalu sama: **video dan foto** beresolusi besar, disusul PDF scan, lampiran dokumen kerja, dan file kembar yang nggak sadar numpuk dari chat.
 
-Masalahnya, memori HP cepat penuh. File lamaran nggak berani saya hapus karena masih dipakai. Beli HP baru atau langganan cloud juga belum ada uangnya. Begitu storage mepet, HP mulai lemot dan main game jadi patah-patah.
-
-Jadi saya bikin **D-Slim**: alat buat ngecilin ukuran foto, video, PDF, dan dokumen langsung di HP tanpa kirim file ke server mana pun, dan tanpa langsung menghapus file aslinya. Awalnya buat dipakai sendiri, sekarang saya taruh di sini gratis siapa tahu ada yang butuh juga.
+Solusi paling aman menurut saya bukan langsung beli HP baru atau bayar cloud, melainkan merapikan dan mengecilkan ukuran file langsung di perangkat. Dari situ saya bikin **D-Slim**: jalan sepenuhnya offline, nggak ngirim file ke server mana pun, dan nggak pernah menghapus file asli sebelum kamu sendiri yang setuju. Semoga bisa bantu orang lain yang punya kendala serupa.
 
 ---
 

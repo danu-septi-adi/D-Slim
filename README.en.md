@@ -31,13 +31,11 @@ An Android app that shrinks files directly on your phone, works offline, and nev
 
 ## Why I built D-Slim
 
-This app started from my own situation.
+It started with an everyday problem on my own phone. One phone has to handle everything: important documents, daily photos and videos, work chats, and games during downtime. Over time, storage fills up, the phone slows down, and deleting files gets stressful because you still need a lot of them.
 
-I was between jobs, short on cash, and living off one phone. That single phone held everything: my resume, job application PDFs, ID photos, HR chats, daily files, and the games I played to take a break.
+Chances are plenty of other people run into the same thing. Looking through my own storage and talking with people around me, the biggest space hogs are almost always the same: large **videos and photos**, followed by scanned PDFs, work document attachments, and duplicate files piling up from chats.
 
-The phone kept running out of space. I couldn't delete my application files because I still needed them, and buying a new phone or paying for cloud storage wasn't an option. Once storage hit the wall, everything slowed down and games stuttered badly.
-
-So I built **D-Slim** to shrink photos, videos, PDFs, and documents locally on Android without uploading anything to a server and without wiping the originals automatically. I made it for myself first, then shared it here in case anyone else runs into the same wall.
+Buying a bigger phone or paying for cloud storage isn't always practical, so I built **D-Slim** as a simpler option. Everything runs offline on your phone, nothing gets sent to a server, and original files stay put until you approve removing them. If you're dealing with the same storage crunch, I hope this helps.
 
 ---
 
