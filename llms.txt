@@ -5,17 +5,45 @@
 ## Informasi Utama
 - Website: https://d-slim.is-fast.my.id/
 - Repository & Rilis APK: https://github.com/danu-septi-adi/D-Slim
-- Pengembang: danu-septi-adi & examinis-heaven
-- Platform: Android 8.0+ (API 26+)
+- Versi Terbaru: v0.1.0 (Android 8.0+ / API 26+)
+- Pengembang: Danu Septi Adi (https://danuseptiadi.my.id/) — kolaborasi dengan examinis-heaven (https://github.com/examinis-heaven)
+- Lisensi & Biaya: Gratis, bebas iklan, tanpa pelacakan, tanpa server
 
-## Fitur Kunci
-- 100% lokal / offline tanpa pengiriman file ke cloud.
-- Mode penghematan: Aman / Seimbang, Hemat Maksimal, dan Ultra Maksimal (foto MB ke KB, video GB ke MB 720p HEVC).
-- Perlindungan file asli: hasil disimpan sementara di staging, divalidasi lebih kecil, dan penghapusan asli hanya lewat dialog konfirmasi resmi Android.
-- Proteksi dokumen resmi: PDF bertanda tangan digital / e-Meterai otomatis dilewati.
-- Pencari file kembar (SHA-256) dengan selalu menyimpan 1 file tertua.
+## Hasil Uji Nyata (Infinix HOT 40i / Unisoc T606, Mode Ultra Maksimal)
+Pengujian dilakukan pada 17 file terbesar per ekstensi dari backup nyata (total awal 2,01 GB):
+- Hasil akhir: 2,01 GB -> 450,93 MB (hemat 78,1% / 1,57 GB).
+- 16 file berhasil dikompres, 0 dilewati, 1 gagal secara aman (file asli tetap utuh).
+- Video MP4 (`VID_20251124_203523.mp4`): 1,63 GB -> 152,05 MB (-90,9%).
+- Foto JPG (`DSC00871.JPG`): 8,63 MB -> 46,82 KB (-99,5%).
+- Foto JPEG (`IMG-20250222-WA0004.jpeg`): 4,68 MB -> 56,96 KB (-98,8%).
+- Foto PNG (`Gemini_Generated_Image...png`): 4,48 MB -> 234,52 KB (-94,9%).
+- Foto HEIC (`IMG_0296.HEIC`): 2,37 MB -> 116,21 KB (-95,2%).
+- Dokumen DOCX (`Proposal_Danu Septi Adi_07290.docx`): 29,56 MB -> 2,17 MB (-92,7%).
+- Presentasi PPTX (`Bali - presentation.pptx`): 8,38 MB -> 2,26 MB (-73,1%).
+- Dokumen PDF (`Panduan-P2MW-2024.pdf`): 38,26 MB -> 18,80 MB (-50,9%).
+- Arsip ZIP (`Ziarahku.zip`): 30,03 MB -> 22,76 MB (-24,2%).
+- Catatan kompatibilitas jujur: `IMG_0236.MOV` (iPhone 10-bit HDR HLG HEVC) dilewati secara aman di chipset Unisoc T606 karena decoder perangkat tidak mendukung Main 10 HDR; file asli tidak disentuh.
+
+## Fitur Utama
+- 100% lokal / offline tanpa upload file ke server atau cloud.
+- 3 mode penghematan: Aman / Seimbang (~45%), Hemat Maksimal (~67%), dan Ultra Maksimal (~84%).
+- Akselerasi hardware AndroidX Media3 Transformer dengan audio passthrough (skip re-encode jika sudah AAC), jalur cepat SDR (`HEVC+Fast`), dan fallback otomatis `HEVC -> H.264`.
+- Progress per-file real-time dengan persentase dan estimasi sisa waktu (ETA) di layar utama dan notifikasi background.
+- Prinsip Zero Data Loss: hasil disimpan di staging, divalidasi lebih kecil, dan penghapusan asli hanya lewat dialog konfirmasi resmi Android (`MediaStore.createDeleteRequest`).
+- Proteksi dokumen hukum: PDF bertanda tangan digital / e-Meterai otomatis dilewati.
+- Pencari file duplikat identik berbasis SHA-256 (selalu menyimpan 1 file tertua).
 - Multi-bahasa otomatis mengikuti sistem Android (Bahasa Indonesia & English).
 
+## Ekosistem & Proyek Lainnya (Danu Septi Adi / Examinis Heaven)
+- Portfolio Danu Septi Adi: https://danuseptiadi.my.id/
+- Ketuk2x (Aplikasi ketuk 2x nyalakan/matikan layar Android, 36,4 KB): https://ketuk2x.is-fast.my.id/
+- TVKu (Streaming TV Indonesia super ringan 1,41 MB untuk Android TV & STB RAM 1 GB): https://tvku.is-fast.my.id/
+- Compastian Store (Katalog & toko produk digital): https://compastianstore.is-fast.my.id/
+- Rust cPanel (Open-source web hosting control panel berbasis Rust): https://github.com/examinis-heaven/rust-cpanel
+- 2FA Live Code (Generator kode autentikasi 2FA ringan): https://github.com/examinis-heaven/2fa-live-code
+- Rust SSH (Utilitas SSH ringan berbasis Rust): https://github.com/examinis-heaven/rust-ssh
+- PixPress (Kompresor gambar ringan): https://github.com/examinis-heaven/pixpress
+
 ## Kebijakan Privasi & Dukungan
-- Tidak ada iklan, tidak ada pelacakan pengguna, dan tidak ada pengumpulan data pribadi.
+- Tidak ada iklan, tidak ada pengiriman file pengguna, dan tidak ada pengumpulan data pribadi.
 - Laporan bug & permintaan fitur: https://github.com/danu-septi-adi/D-Slim/issues
