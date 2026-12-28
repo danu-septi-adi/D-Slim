@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D-Slim — Peramping Ruang Penyimpanan Offline &amp; Aman</title>
+  <meta name="description" content="D-Slim mengecilkan ukuran foto, video, audio, PDF, dokumen Office, dan file ZIP secara lokal di HP Android tanpa server — privasi 100% aman." />
+  <link rel="icon" type="image/png" href="../app_logo_master.png" />
+  <link rel="apple-touch-icon" href="../app_logo_master.png" />
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="D-Slim — Peramping Ruang Cerdas &amp; Aman untuk Android" />
+  <meta property="og:description" content="Kecilkan foto, video, audio, PDF, dokumen Office, dan ZIP langsung di HP Anda tanpa internet. File asli tetap aman." />
+  <meta property="og:image" content="screenshots/09_effectiveness_ultra_max.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="D-Slim — Peramping Ruang Cerdas &amp; Aman" />
+  <meta name="twitter:description" content="100% offline, tanpa server, dan melindungi dokumen bertanda tangan digital / e-Meterai." />
+  <meta name="twitter:image" content="screenshots/09_effectiveness_ultra_max.png" />
+  <meta name="theme-color" content="#0e0c0b" />
+  <style>
+    :root {
+      --bg: #0e0c0b;
+      --bg-elev: #1a1614;
+      --glass: rgba(30, 26, 24, 0.84);
+      --border: rgba(255, 255, 255, 0.12);
+      --orange: #e85d04;
+      --orange-bright: #ff8826;
+      --peach: #ffe5d0;
+      --text: #f7f4f0;
+      --muted: rgba(247, 244, 240, 0.68);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(232, 93, 4, 0.24), transparent 70%),
+        linear-gradient(180deg, #17120f 0%, #0e0c0b 45%, #090808 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(18px);
+      background: rgba(14, 12, 11, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.15rem; }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; }
+    .nav-links { display: flex; gap: 24px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .lang-btn {
+      border: 1px solid var(--border); background: rgba(255,255,255,0.06);
+      color: var(--text); padding: 7px 14px; border-radius: 999px;
+      cursor: pointer; font-weight: 600; font-size: 0.82rem;
+    }
+    .lang-btn:hover { border-color: var(--orange-bright); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px; align-items: center;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px; border-radius: 999px;
+      background: rgba(232, 93, 4, 0.16);
+      border: 1px solid rgba(255, 136, 38, 0.35);
+      color: var(--peach); font-size: 0.82rem; font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.4vw, 3.5rem);
+      line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 18px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #ff9a42, #e85d04);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 1.08rem; max-width: 540px; margin-bottom: 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 52px; padding: 0 26px; border-radius: 14px;
+      font-weight: 700; font-size: 0.96rem; transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #f46a00, #d45200);
+      color: #fff; box-shadow: 0 10px 28px rgba(232, 93, 4, 0.34);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(232, 93, 4, 0.48); }
+    .btn-ghost {
+      border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.05); color: var(--text);
+    }
+    .btn-ghost:hover { border-color: var(--orange-bright); }
+
+    /* Phone Frame */
+    .phone-frame {
+      width: min(300px, 100%); margin: 0 auto;
+      padding: 10px; border-radius: 36px;
+      background: linear-gradient(160deg, #332c28, #141211);
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.65), 0 0 60px rgba(232, 93, 4, 0.16);
+    }
+    .phone-frame img, .phone-frame video {
+      width: 100%; display: block; border-radius: 26px; background: #0c0b0a;
+    }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 40px; }
+    .section-head .eyebrow {
+      color: var(--orange-bright); font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .section-head h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 10px; }
+    .section-head p { color: var(--muted); }
+
+    /* Feature Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--glass); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(255, 136, 38, 0.45); }
+    .card-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(232, 93, 4, 0.16); color: var(--orange-bright);
+      display: grid; place-items: center; font-size: 1.3rem; margin-bottom: 14px;
+    }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Gallery */
+    .gallery {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    }
+    .shot-card { text-align: center; }
+    .shot-card .phone-frame { width: 100%; max-width: 260px; }
+    .shot-card h4 { margin-top: 14px; font-size: 0.98rem; }
+    .shot-card p { color: var(--muted); font-size: 0.84rem; margin-top: 4px; }
+
+    /* Video Showcase */
+    .video-wrap {
+      display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: center;
+      background: var(--glass); border: 1px solid var(--border);
+      border-radius: 28px; padding: 32px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0; text-align: center; color: var(--muted); font-size: 0.88rem;
+    }
+    .footer-brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.94); padding: 6px 14px; border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .footer-brand img { height: 22px; display: block; }
+
+    @media (max-width: 900px) {
+      .hero, .video-wrap { grid-template-columns: 1fr; text-align: center; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .cta-row { justify-content: center; }
+      .grid-3, .gallery { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 580px) {
+      .grid-3, .gallery { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img src="../app_logo_master.png" alt="D-Slim Logo" />
+        <span>D-Slim</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#features" data-i18n="nav_features">Fitur</a>
+        <a href="#preview" data-i18n="nav_preview">Preview UI</a>
+        <a href="#effectiveness" data-i18n="nav_eff">Efektivitas</a>
+        <a href="#feedback" data-i18n="nav_feedback">Masukan</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <a id="navGithubBtn" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository" title="GitHub Repository" style="display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:rgba(255,255,255,0.06);padding:7px 12px;border-radius:999px;font-size:0.82rem;font-weight:600;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="lang-btn" id="langToggle" onclick="toggleLang()">EN / ID</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="pill" data-i18n="hero_pill">100% Offline • Privasi Aman • Tanpa Server</div>
+        <h1 data-i18n="hero_title">Peramping Ruang <span>Cerdas &amp; Aman</span> untuk HP Anda</h1>
+        <p data-i18n="hero_desc">D-Slim mengecilkan ukuran foto, video, musik, PDF, dokumen Office, komik CBZ, dan file ZIP langsung di perangkat Anda tanpa mengurangi kualitas visual secara signifikan — dan tanpa pernah menghapus file asli otomatis.</p>
+        <div class="cta-row">
+          <a href="#preview" class="btn btn-primary" data-i18n="cta_preview">Lihat Preview UI</a>
+          <a href="#video" class="btn btn-ghost" data-i18n="cta_video">Tonton Video Pengenalan</a>
+        </div>
+        <div class="pill" id="ghStatsPill" style="margin-top:18px;margin-bottom:0;background:rgba(255,255,255,0.06);border-color:var(--border);color:var(--text);">
+          <span id="ghStatsText">Tersedia untuk Android 8.0+</span>
+        </div>
+      </div>
+      <div>
+        <div class="phone-frame">
+          <img src="screenshots/02_disclaimer_safety.png" alt="D-Slim Preview" />
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-head">
+        <div class="eyebrow" data-i18n="feat_eyebrow">FITUR UTAMA</div>
+        <h2 data-i18n="feat_title">Multi-Format, Cepat, &amp; Hemat Baterai</h2>
+        <p data-i18n="feat_desc">Dirancang khusus untuk Android agar cepat, hemat baterai, dan tetap berjalan aman saat aplikasi diminimalkan.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🖼️</div>
+          <h3>Foto → WebP</h3>
+          <p>JPG, PNG, BMP, WebP, HEIC, AVIF, dan TIFF dirampingkan ke WebP dengan detail tetap tajam serta informasi tanggal dan lokasi GPS terjaga.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎬</div>
+          <h3>Video → H.265 / HEVC</h3>
+          <p>Memanfaatkan akselerasi perangkat keras Android agar proses kompresi cepat, hemat baterai, dan tidak membuat HP cepat panas.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎵</div>
+          <h3>Audio → AAC (.m4a)</h3>
+          <p>WAV, FLAC, MP3, OGG, AMR, dan AIFF dikonversi efisien ke AAC agar ruang penyimpanan jauh lebih lega.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📄</div>
+          <h3>PDF + Proteksi e-Meterai</h3>
+          <p>PDF bertanda tangan digital dan e-Meterai otomatis dilewati agar keabsahan dokumen Anda tetap terjaga.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3>Office, eBook &amp; CBZ</h3>
+          <p>Mengoptimalkan gambar berukuran besar di dalam DOCX, XLSX, PPTX, ODT, EPUB, CBZ, KMZ, dan ORA tanpa merusak teks atau rumus.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🧬</div>
+          <h3>Pencari File Kembar</h3>
+          <p>Mendeteksi file yang benar-benar identik tanpa mengurangi kualitas sedikit pun, serta selalu menyimpan 1 file tertua.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="preview">
+      <div class="section-head">
+        <div class="eyebrow">TAMPILAN APLIKASI</div>
+        <h2>Preview Antarmuka D-Slim di Android</h2>
+        <p>Tampilan asli D-Slim dalam mode layar penuh yang bersih, nyaman di mata, dan mudah digunakan.</p>
+      </div>
+      <div class="gallery">
+        <div class="shot-card">
+          <div class="phone-frame"><img src="screenshots/01_disclaimer_privacy.png" alt="Privasi 100% Lokal" /></div>
+          <h4>Privasi 100% Lokal</h4>
+          <p>Seluruh proses berjalan tanpa server</p>
+        </div>
+        <div class="shot-card">
+          <div class="phone-frame"><img src="screenshots/02_disclaimer_safety.png" alt="File Asli Tetap Aman" /></div>
+          <h4>File Asli Tetap Aman</h4>
+          <p>Tidak pernah dihapus otomatis</p>
+        </div>
+        <div class="shot-card">
+          <div class="phone-frame"><img src="screenshots/03_disclaimer_emeterai.png" alt="Proteksi e-Meterai" /></div>
+          <h4>Proteksi Dokumen Resmi</h4>
+          <p>e-Meterai &amp; tanda tangan otomatis dilewati</p>
+        </div>
+        <div class="shot-card">
+          <div class="phone-frame"><img src="screenshots/04_live_tutorial_step1.png" alt="Panduan Interaktif Langkah 1" /></div>
+          <h4>Panduan Interaktif • Langkah 1</h4>
+          <p>Menyorot langsung tombol yang dijelaskan</p>
+        </div>
+        <div class="shot-card">
+          <div class="phone-frame"><img src="screenshots/05_live_tutorial_step4.png" alt="Panduan Interaktif Langkah 2" /></div>
+          <h4>Panduan Interaktif • Langkah 2</h4>
+          <p>Penjelasan otomatis menyesuaikan posisi layar</p>
+        </div>
+        <div class="shot-card">
+          <div class="phone-frame"><img src="screenshots/06_dashboard.png" alt="Beranda D-Slim" /></div>
+          <h4>Beranda Utama D-Slim</h4>
+          <p>Tata letak rapi, jelas, dan mudah dipahami</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="effectiveness">
+      <div class="section-head">
+        <div class="eyebrow">VISUALISASI EFEKTIVITAS</div>
+        <h2>Perbandingan Mode Aman vs Hemat Maksimal</h2>
+        <p>Pilih keseimbangan terbaik antara ketajaman detail dan ukuran file. Jika hasil tidak lebih kecil, D-Slim otomatis mempertahankan file asli.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:24px;">
+        <img src="screenshots/07_effectiveness_chart.png" alt="Efektivitas Mode Aman / Seimbang" style="width:100%;border-radius:20px;border:1px solid var(--border);display:block;" />
+        <img src="screenshots/08_effectiveness_max_saver.png" alt="Efektivitas Mode Hemat Maksimal" style="width:100%;border-radius:20px;border:1px solid rgba(255,136,38,0.35);display:block;" />
+        <img src="screenshots/09_effectiveness_ultra_max.png" alt="Efektivitas Mode Ultra Maksimal" style="width:100%;border-radius:20px;border:1px solid rgba(255,136,38,0.75);box-shadow:0 0 32px rgba(232,93,4,0.22);display:block;" />
+      </div>
+      <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+        <div>
+          <div style="font-size:0.8rem;color:var(--orange-bright);font-weight:700;letter-spacing:0.06em;">TOTAL UNDUHAN</div>
+          <div id="dlCountBig" style="font-size:2rem;font-weight:800;margin:2px 0;">—</div>
+          <div id="dlMeta" style="font-size:0.85rem;color:var(--muted);">Statistik unduhan akan tampil otomatis setelah rilis APK tersedia.</div>
+        </div>
+        <a id="ghDownloadBtn" href="#video" class="btn btn-primary" style="display:none;">Unduh APK Terbaru</a>
+      </div>
+    </section>
+
+    <section id="video">
+      <div class="video-wrap">
+        <div class="phone-frame">
+          <video controls playsinline poster="screenshots/02_disclaimer_safety.png">
+            <source src="d-slim-intro.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div>
+          <div class="eyebrow" style="color:var(--orange-bright);font-size:0.82rem;font-weight:700;letter-spacing:0.08em;">VIDEO PENGENALAN PRODUK</div>
+          <h2 style="font-size:2rem;margin:8px 0 14px;">Kenali D-Slim dalam Sekejap</h2>
+          <p style="color:var(--muted);margin-bottom:20px;">Cuplikan singkat fitur utama D-Slim dalam format vertikal yang praktis dibagikan ke WhatsApp Status, Instagram Reels, atau TikTok.</p>
+          <a href="d-slim-intro.mp4" download class="btn btn-primary">Unduh Video (MP4)</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="safety">
+      <div class="section-head">
+        <div class="eyebrow">JAMINAN KEAMANAN</div>
+        <h2>Prinsip Zero Data Loss</h2>
+        <p>Setiap file melalui 4 lapis pengamanan sebelum Anda menyetujui penghapusan file asli.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🛡️</div>
+          <h3>Validasi Sebelum Disimpan</h3>
+          <p>Hasil kompresi diperiksa terlebih dahulu. Jika ukurannya tidak lebih kecil, file sementara otomatis dihapus dan file asli tetap utuh.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔒</div>
+          <h3>Urutan Galeri Tetap Rapi</h3>
+          <p>Tanggal pengambilan, lokasi GPS, dan orientasi foto tetap tersimpan sehingga urutan galeri tidak berubah.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">✅</div>
+          <h3>Konfirmasi Resmi Android</h3>
+          <p>Penghapusan file asli hanya dilakukan melalui dialog konfirmasi resmi Android setelah Anda menyetujuinya.</p>
+        </div>
+      </div>
+    </section>
+    <section id="feedback">
+      <div class="section-head">
+        <div class="eyebrow">BANTU KEMBANGKAN D-SLIM</div>
+        <h2>Punya Kendala atau Ide Baru?</h2>
+        <p>Masukan Anda membantu membuat D-Slim makin ringan, stabil, dan nyaman dipakai semua orang.</p>
+      </div>
+      <div class="grid-3">
+        <a id="bugReportLink" href="https://github.com/" target="_blank" rel="noopener noreferrer" class="card" style="display:block;">
+          <div class="card-icon">🐞</div>
+          <h3>Laporkan Bug</h3>
+          <p>Menemukan error, tampilan kurang pas, atau file gagal diproses? Kirim laporan singkat agar segera diperbaiki.</p>
+        </a>
+        <a id="featureReqLink" href="https://github.com/" target="_blank" rel="noopener noreferrer" class="card" style="display:block;">
+          <div class="card-icon">✨</div>
+          <h3>Request Fitur Baru</h3>
+          <p>Ingin dukungan format file tambahan, preset kompresi khusus, atau peningkatan tampilan? Ajukan ide Anda di sini.</p>
+        </a>
+        <a id="discussionLink" href="https://github.com/" target="_blank" rel="noopener noreferrer" class="card" style="display:block;">
+          <div class="card-icon">💬</div>
+          <h3>Diskusi &amp; Masukan</h3>
+          <p>Berbagi pengalaman penghematan ruang, saran bahasa, atau pertanyaan seputar penggunaan D-Slim.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-brand">
+        <img src="../logo_CG_oktagon.png" alt="CG Logo" />
+        <strong style="color:#181818;font-size:0.86rem;">D-Slim</strong>
+      </div>
+      <p>© 2026 D-Slim — Native Android Offline-First Storage Slimmer.</p>
+    </div>
+  </footer>
+
+  <script>
+    const dict = {
+      id: {
+        nav_features: "Fitur", nav_preview: "Preview UI", nav_video: "Video Promo", nav_safety: "Keamanan",
+        hero_pill: "100% Offline • Privasi Aman • Tanpa Server",
+        hero_title: 'Peramping Ruang <span>Cerdas &amp; Aman</span> untuk HP Anda',
+        hero_desc: "D-Slim mengecilkan ukuran foto, video, musik, PDF, dokumen Office, komik CBZ, dan file ZIP langsung di perangkat Anda tanpa mengurangi kualitas visual secara signifikan — dan tanpa pernah menghapus file asli otomatis.",
+        cta_preview: "Lihat Preview UI", cta_video: "Tonton Video Pengenalan",
+        feat_eyebrow: "FITUR UTAMA", feat_title: "Multi-Format, Cepat, & Hemat Baterai",
+        feat_desc: "Dirancang khusus untuk Android agar cepat, hemat baterai, dan tetap berjalan aman saat aplikasi diminimalkan."
+      },
+      en: {
+        nav_features: "Features", nav_preview: "UI Preview", nav_video: "Promo Video", nav_safety: "Safety",
+        hero_pill: "100% Offline • Private • No Server",
+        hero_title: 'Smart &amp; Safe <span>Storage Slimmer</span> for Android',
+        hero_desc: "D-Slim shrinks photos, videos, audio, PDFs, Office docs, CBZ comics, and ZIP archives right on your phone without noticeable quality loss — and never auto-deletes original files.",
+        cta_preview: "View UI Preview", cta_video: "Watch Intro Video",
+        feat_eyebrow: "KEY FEATURES", feat_title: "Multi-Format, Fast & Battery Friendly",
+        feat_desc: "Purpose-built for Android to stay fast, battery-friendly, and reliable even in the background."
+      }
+    };
+    let lang = "id";
+    function toggleLang() {
+      lang = lang === "id" ? "en" : "id";
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[lang][key]) el.innerHTML = dict[lang][key];
+      });
+    }
+
+    // Konfigurasi Real Download Counter & Auto Latest Release (GitHub Releases API)
+    // Ganti string di bawah dengan repo GitHub Anda, contoh: "danuseptiadi/D-Slim"
+    const GITHUB_REPO = "danu-septi-adi/D-Slim";
+
+    async function loadGithubDownloads() {
+      if (!GITHUB_REPO) return;
+      const repoUrl = `https://github.com/${GITHUB_REPO}`;
+      const navGh = document.getElementById("navGithubBtn");
+      const bugLink = document.getElementById("bugReportLink");
+      const featLink = document.getElementById("featureReqLink");
+      const discLink = document.getElementById("discussionLink");
+      if (navGh) navGh.href = repoUrl;
+      if (bugLink) bugLink.href = `${repoUrl}/issues/new?template=bug_report.md&labels=bug`;
+      if (featLink) featLink.href = `${repoUrl}/issues/new?template=feature_request.md&labels=enhancement`;
+      if (discLink) discLink.href = `${repoUrl}/issues`;
+
+      const pill = document.getElementById("ghStatsText");
+      const big = document.getElementById("dlCountBig");
+      const meta = document.getElementById("dlMeta");
+      const btn = document.getElementById("ghDownloadBtn");
+
+      try {
+        // 1. Ambil rilis terbaru (selalu otomatis mengikuti tag terbaru di GitHub)
+        const latestRes = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases/latest`, {
+          cache: "no-store"
+        });
+        const latestRel = latestRes.ok ? await latestRes.json() : null;
+
+        // 2. Ambil seluruh rilis untuk menjumlahkan total unduhan real
+        const allRes = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases?per_page=100`, {
+          cache: "no-store"
+        });
+        if (!allRes.ok) throw new Error("HTTP " + allRes.status);
+        const releases = await allRes.json();
+
+        let totalDownloads = 0;
+        releases.forEach(rel => {
+          (rel.assets || []).forEach(asset => {
+            totalDownloads += (asset.download_count || 0);
+          });
+        });
+
+        const latestTag = latestRel?.tag_name || releases[0]?.tag_name || null;
+        const latestAssets = latestRel?.assets || releases[0]?.assets || [];
+        const apkAsset = latestAssets.find(a => a.name.toLowerCase().endsWith(".apk")) || null;
+        const releasePageUrl = latestRel?.html_url || `https://github.com/${GITHUB_REPO}/releases/latest`;
+
+        const formatted = totalDownloads.toLocaleString("id-ID");
+        pill.textContent = `Total Unduhan: ${formatted}` + (latestTag ? ` • Versi ${latestTag}` : "");
+        big.textContent = `${formatted} unduhan`;
+        meta.textContent = latestTag
+          ? `Versi terbaru ${latestTag} • Statistik langsung dari GitHub Releases.`
+          : `Statistik langsung dari GitHub Releases.`;
+
+        btn.href = apkAsset ? apkAsset.browser_download_url : releasePageUrl;
+        btn.textContent = latestTag ? `Unduh APK (${latestTag})` : "Unduh APK Terbaru";
+        btn.style.display = "inline-flex";
+      } catch (err) {
+        pill.textContent = "Tersedia untuk Android 8.0+";
+        meta.textContent = "Statistik unduhan akan tampil otomatis saat rilis APK tersedia.";
+      }
+    }
+    loadGithubDownloads();
+  </script>
+</body>
+</html>
