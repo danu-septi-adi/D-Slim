@@ -25,75 +25,76 @@ interface SceneConfig {
   img?: string;
 }
 
+// Exact frame lengths matched to generated edge-tts clips (+0.15s tight beat, zero awkward delay)
 const SCENES: SceneConfig[] = [
   {
     id: "01_intro",
     kind: "intro",
-    durationFrames: 210, // matches TTS clip cleanly
+    durationFrames: 198,
     audio: "audio/01_intro.mp3",
-    caption: "Penyimpanan HP sering penuh? Kenalan sama D-Slim.",
+    caption: "Memori HP penuh terus? Kenalin D-Slim.",
   },
   {
     id: "02_privacy",
     kind: "phone",
-    durationFrames: 185,
+    durationFrames: 162,
     audio: "audio/02_privacy.mp3",
     badge: "100% LOKAL",
-    title: "Privasi Tetap Milikmu",
-    sub: "Semua proses di HP tanpa server",
+    title: "Privasi Tetap Aman",
+    sub: "Tanpa kirim file ke server",
     img: "img/01_disclaimer_privacy.png",
-    caption: "Foto dan dokumenmu nggak pernah dikirim ke server mana pun.",
+    caption: "Semua proses di HP, nggak keluar ke server mana pun.",
   },
   {
     id: "03_safety",
     kind: "phone",
-    durationFrames: 205,
+    durationFrames: 151,
     audio: "audio/03_safety.mp3",
     badge: "AMAN",
-    title: "File Asli Tidak Dihapus",
-    sub: "Menunggu persetujuan kamu dulu",
+    title: "File Asli Tetap Utuh",
+    sub: "Cek dulu sebelum hapus",
     img: "img/02_disclaimer_safety.png",
-    caption: "Cek hasilnya dulu sebelum kamu memutuskan hapus file asli.",
+    caption: "File asli nggak langsung kehapus, kamu cek dulu.",
   },
   {
     id: "04_emeterai",
     kind: "phone",
-    durationFrames: 190,
+    durationFrames: 182,
     audio: "audio/04_emeterai.mp3",
     badge: "PROTEKSI PDF",
-    title: "e-Meterai Otomatis Aman",
-    sub: "Dokumen bertanda tangan dilewati",
+    title: "e-Meterai Dilewatin",
+    sub: "Dokumen resmi tetap sah",
     img: "img/03_disclaimer_emeterai.png",
-    caption: "PDF bertanda tangan digital dan e-Meterai otomatis dilewati.",
+    caption: "PDF bertanda tangan & e-Meterai otomatis aman.",
   },
   {
     id: "05_tutorial",
     kind: "phone",
-    durationFrames: 185,
+    durationFrames: 150,
     audio: "audio/05_tutorial.mp3",
     badge: "MUDAH DIPAKAI",
-    title: "Panduan Langsung di Layar",
-    sub: "Jelas, rapi, tanpa bikin bingung",
+    title: "Panduan di Layar",
+    sub: "Jelas dan gampang diikuti",
     img: "img/05_live_tutorial_step4.png",
-    caption: "Ada panduan singkat langsung di layar saat pertama buka.",
+    caption: "Ada panduan singkat langsung di layar saat buka.",
   },
   {
     id: "06_ultra",
     kind: "chart",
-    durationFrames: 275,
+    durationFrames: 246,
     audio: "audio/06_ultra.mp3",
     badge: "ULTRA MAKSIMAL",
     title: "Foto MB Jadi KB",
-    sub: "Video GB pun bisa turun jadi MB",
+    sub: "Video GB turun jadi MB",
     img: "img/09_effectiveness_ultra_max.png",
-    caption: "Mode Ultra Maksimal: foto MB jadi KB, video GB turun jadi MB.",
+    caption: "Foto MB jadi KB, video GB turun jadi MB.",
   },
   {
     id: "07_outro",
     kind: "outro",
-    durationFrames: 220,
+    durationFrames: 219,
     audio: "audio/07_outro.mp3",
-    caption: "D-Slim. Ringan, aman, dan tanpa ribet.",
+    caption: "D-Slim. Simpel, aman, HP enteng lagi.",
   },
 ];
 
@@ -106,40 +107,10 @@ const StudioBackground: React.FC = () => (
   <AbsoluteFill
     style={{
       background:
-        "radial-gradient(circle at 50% 24%, rgba(232,93,4,0.28), transparent 58%), linear-gradient(180deg, #1a1410 0%, #0e0c0b 65%, #090808 100%)",
+        "radial-gradient(circle at 50% 28%, rgba(232,93,4,0.24), transparent 56%), linear-gradient(180deg, #19130f 0%, #0e0c0b 65%, #090808 100%)",
     }}
   />
 );
-
-const CaptionBar: React.FC<{ text: string }> = ({ text }) => {
-  const frame = useCurrentFrame();
-  const opacity = interpolate(frame, [0, 12], [0, 1], {
-    extrapolateRight: "clamp",
-  });
-  return (
-    <div
-      style={{
-        position: "absolute",
-        bottom: 46,
-        left: 36,
-        right: 36,
-        opacity,
-        backgroundColor: "rgba(22, 18, 16, 0.86)",
-        border: "1px solid rgba(255, 136, 38, 0.35)",
-        borderRadius: 16,
-        padding: "14px 20px",
-        textAlign: "center",
-        color: "#FFE5D0",
-        fontFamily: "system-ui, -apple-system, sans-serif",
-        fontSize: 22,
-        fontWeight: 600,
-        lineHeight: 1.35,
-      }}
-    >
-      {text}
-    </div>
-  );
-};
 
 const SceneView: React.FC<{ scene: SceneConfig }> = ({ scene }) => {
   const frame = useCurrentFrame();
@@ -148,234 +119,229 @@ const SceneView: React.FC<{ scene: SceneConfig }> = ({ scene }) => {
   const enter = spring({
     frame,
     fps,
-    config: { damping: 16, stiffness: 120 },
+    config: { damping: 18, stiffness: 140 },
   });
 
+  const fadeIn = interpolate(frame, [0, 8], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
   const fadeOut = interpolate(
     frame,
-    [scene.durationFrames - 12, scene.durationFrames],
+    [scene.durationFrames - 8, scene.durationFrames],
     [1, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
   );
+  const opacity = Math.min(fadeIn, fadeOut);
 
-  const scale = interpolate(frame, [0, scene.durationFrames], [0.98, 1.03]);
+  const subtleScale = interpolate(frame, [0, scene.durationFrames], [0.99, 1.015]);
 
   return (
-    <AbsoluteFill style={{ opacity: fadeOut }}>
+    <AbsoluteFill style={{ opacity, fontFamily: "system-ui, -apple-system, sans-serif" }}>
       <StudioBackground />
       <Audio src={staticFile(scene.audio)} />
 
-      {scene.kind === "intro" && (
-        <AbsoluteFill
-          style={{
-            alignItems: "center",
-            justifyContent: "center",
-            transform: `scale(${interpolate(enter, [0, 1], [0.88, 1])})`,
-            fontFamily: "system-ui, -apple-system, sans-serif",
-          }}
-        >
-          <Img
-            src={staticFile("img/logo.png")}
-            style={{
-              width: 220,
-              height: 220,
-              borderRadius: 52,
-              boxShadow: "0 24px 60px rgba(232,93,4,0.35)",
-            }}
-          />
-          <div
-            style={{
-              marginTop: 28,
-              fontSize: 66,
-              fontWeight: 800,
-              color: "#FFFFFF",
-              letterSpacing: -1,
-            }}
-          >
-            D-Slim
-          </div>
-          <div
-            style={{
-              marginTop: 10,
-              fontSize: 26,
-              color: "#FFE5D0",
-              fontWeight: 500,
-            }}
-          >
-            Peramping Ruang Offline &amp; Aman
-          </div>
-          <div
-            style={{
-              marginTop: 16,
-              fontSize: 20,
-              color: "#FF9A42",
-              fontWeight: 700,
-            }}
-          >
-            Foto • Video • Audio • PDF • Office • ZIP
-          </div>
-        </AbsoluteFill>
-      )}
-
-      {scene.kind === "phone" && scene.img && (
-        <AbsoluteFill
-          style={{
-            alignItems: "center",
-            paddingTop: 58,
-            fontFamily: "system-ui, -apple-system, sans-serif",
-          }}
-        >
-          <div
-            style={{
-              fontSize: 20,
-              fontWeight: 700,
-              color: "#FF9A42",
-              letterSpacing: 1.5,
-            }}
-          >
-            {scene.badge}
-          </div>
-          <div
-            style={{
-              marginTop: 6,
-              fontSize: 44,
-              fontWeight: 800,
-              color: "#FFFFFF",
-              textAlign: "center",
-            }}
-          >
-            {scene.title}
-          </div>
-          <div
-            style={{
-              marginTop: 6,
-              fontSize: 22,
-              color: "rgba(255,245,238,0.78)",
-            }}
-          >
-            {scene.sub}
-          </div>
-          <div
-            style={{
-              marginTop: 28,
-              padding: 10,
-              borderRadius: 34,
-              background: "linear-gradient(160deg, #332c28, #141211)",
-              border: "2px solid rgba(255,160,84,0.45)",
-              boxShadow: "0 28px 64px rgba(0,0,0,0.65)",
-              transform: `translateY(${interpolate(enter, [0, 1], [48, 0])}px) scale(${scale})`,
-            }}
-          >
-            <Img
-              src={staticFile(scene.img)}
+      {/* Strict 3-zone vertical flex layout: header / media / caption — ZERO overlap, ZERO crop */}
+      <AbsoluteFill
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          alignItems: "center",
+          padding: "46px 36px 40px 36px",
+          boxSizing: "border-box",
+        }}
+      >
+        {scene.kind === "intro" && (
+          <>
+            <div style={{ height: 24 }} />
+            <div
               style={{
-                width: 390,
-                height: 820,
-                objectFit: "cover",
-                borderRadius: 24,
-                display: "block",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                transform: `scale(${interpolate(enter, [0, 1], [0.9, 1])})`,
               }}
-            />
-          </div>
-        </AbsoluteFill>
-      )}
+            >
+              <Img
+                src={staticFile("img/logo.png")}
+                style={{
+                  width: 210,
+                  height: 210,
+                  borderRadius: 48,
+                  boxShadow: "0 20px 56px rgba(232,93,4,0.34)",
+                }}
+              />
+              <div style={{ marginTop: 28, fontSize: 64, fontWeight: 800, color: "#FFFFFF" }}>
+                D-Slim
+              </div>
+              <div style={{ marginTop: 8, fontSize: 25, color: "#FFE5D0", fontWeight: 500 }}>
+                Peramping Ruang Offline &amp; Aman
+              </div>
+              <div style={{ marginTop: 14, fontSize: 19, color: "#FF9A42", fontWeight: 700 }}>
+                Foto • Video • Audio • PDF • Office • ZIP
+              </div>
+            </div>
+          </>
+        )}
 
-      {scene.kind === "chart" && scene.img && (
-        <AbsoluteFill
+        {scene.kind === "phone" && scene.img && (
+          <>
+            {/* Zone 1: Clean Top Header */}
+            <div style={{ textAlign: "center", width: "100%" }}>
+              <div style={{ fontSize: 18, fontWeight: 700, color: "#FF9A42", letterSpacing: 1.6 }}>
+                {scene.badge}
+              </div>
+              <div style={{ marginTop: 6, fontSize: 42, fontWeight: 800, color: "#FFFFFF", lineHeight: 1.15 }}>
+                {scene.title}
+              </div>
+              <div style={{ marginTop: 6, fontSize: 21, color: "rgba(255,245,238,0.78)" }}>
+                {scene.sub}
+              </div>
+            </div>
+
+            {/* Zone 2: Full Uncropped Phone Mockup (contain inside strict height budget) */}
+            <div
+              style={{
+                flex: 1,
+                width: "100%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                paddingTop: 18,
+                paddingBottom: 18,
+                minHeight: 0,
+              }}
+            >
+              <div
+                style={{
+                  height: "100%",
+                  maxHeight: 820,
+                  aspectRatio: "720 / 1612",
+                  padding: 9,
+                  borderRadius: 34,
+                  background: "linear-gradient(160deg, #332c28, #141211)",
+                  border: "2px solid rgba(255,160,84,0.45)",
+                  boxShadow: "0 24px 56px rgba(0,0,0,0.6)",
+                  boxSizing: "border-box",
+                  transform: `translateY(${interpolate(enter, [0, 1], [32, 0])}px) scale(${subtleScale})`,
+                }}
+              >
+                <Img
+                  src={staticFile(scene.img)}
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "contain",
+                    borderRadius: 24,
+                    display: "block",
+                    backgroundColor: "#0e0c0b",
+                  }}
+                />
+              </div>
+            </div>
+          </>
+        )}
+
+        {scene.kind === "chart" && scene.img && (
+          <>
+            <div style={{ textAlign: "center", width: "100%" }}>
+              <div style={{ fontSize: 18, fontWeight: 700, color: "#FF9A42", letterSpacing: 1.6 }}>
+                {scene.badge}
+              </div>
+              <div style={{ marginTop: 6, fontSize: 42, fontWeight: 800, color: "#FFFFFF", lineHeight: 1.15 }}>
+                {scene.title}
+              </div>
+              <div style={{ marginTop: 6, fontSize: 21, color: "rgba(255,245,238,0.78)" }}>
+                {scene.sub}
+              </div>
+            </div>
+
+            <div
+              style={{
+                flex: 1,
+                width: "100%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                paddingTop: 18,
+                paddingBottom: 18,
+                minHeight: 0,
+              }}
+            >
+              <Img
+                src={staticFile(scene.img)}
+                style={{
+                  maxWidth: "100%",
+                  maxHeight: "100%",
+                  objectFit: "contain",
+                  borderRadius: 24,
+                  border: "1.5px solid rgba(255,136,38,0.45)",
+                  boxShadow: "0 20px 52px rgba(0,0,0,0.55)",
+                  transform: `scale(${subtleScale})`,
+                }}
+              />
+            </div>
+          </>
+        )}
+
+        {scene.kind === "outro" && (
+          <>
+            <div style={{ height: 24 }} />
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                textAlign: "center",
+                transform: `scale(${interpolate(enter, [0, 1], [0.92, 1])})`,
+              }}
+            >
+              <div style={{ fontSize: 42, fontWeight: 800, color: "#FFFFFF" }}>
+                Simpel. Aman. Enteng.
+              </div>
+              <div style={{ marginTop: 12, fontSize: 24, color: "#FFE5D0" }}>
+                100% Lokal di HP Android Kamu
+              </div>
+              <div style={{ marginTop: 22, fontSize: 48, fontWeight: 800, color: "#FF9230" }}>
+                Cobain D-Slim Sekarang
+              </div>
+              <div style={{ marginTop: 16, fontSize: 22, color: "rgba(255,245,238,0.76)" }}>
+                d-slim.is-fast.my.id
+              </div>
+              <div
+                style={{
+                  marginTop: 36,
+                  backgroundColor: "rgba(248,246,244,0.96)",
+                  borderRadius: 999,
+                  padding: "12px 30px",
+                }}
+              >
+                <Img src={staticFile("img/cg.png")} style={{ height: 48, display: "block" }} />
+              </div>
+            </div>
+          </>
+        )}
+
+        {/* Zone 3: Dedicated Bottom Caption Pill (never overlaps phone or chart) */}
+        <div
           style={{
-            alignItems: "center",
-            paddingTop: 72,
-            paddingLeft: 32,
-            paddingRight: 32,
-            fontFamily: "system-ui, -apple-system, sans-serif",
+            width: "100%",
+            backgroundColor: "rgba(22, 18, 16, 0.88)",
+            border: "1px solid rgba(255, 136, 38, 0.34)",
+            borderRadius: 16,
+            padding: "13px 18px",
+            textAlign: "center",
+            color: "#FFE5D0",
+            fontSize: 21,
+            fontWeight: 600,
+            lineHeight: 1.32,
+            boxSizing: "border-box",
           }}
         >
-          <div
-            style={{
-              fontSize: 20,
-              fontWeight: 700,
-              color: "#FF9A42",
-              letterSpacing: 1.5,
-            }}
-          >
-            {scene.badge}
-          </div>
-          <div
-            style={{
-              marginTop: 6,
-              fontSize: 44,
-              fontWeight: 800,
-              color: "#FFFFFF",
-              textAlign: "center",
-            }}
-          >
-            {scene.title}
-          </div>
-          <div
-            style={{
-              marginTop: 6,
-              fontSize: 22,
-              color: "rgba(255,245,238,0.78)",
-            }}
-          >
-            {scene.sub}
-          </div>
-          <Img
-            src={staticFile(scene.img)}
-            style={{
-              marginTop: 34,
-              width: "100%",
-              borderRadius: 24,
-              border: "1px solid rgba(255,136,38,0.45)",
-              boxShadow: "0 24px 60px rgba(0,0,0,0.55)",
-              transform: `scale(${scale})`,
-            }}
-          />
-        </AbsoluteFill>
-      )}
-
-      {scene.kind === "outro" && (
-        <AbsoluteFill
-          style={{
-            alignItems: "center",
-            justifyContent: "center",
-            transform: `scale(${interpolate(enter, [0, 1], [0.92, 1])})`,
-            fontFamily: "system-ui, -apple-system, sans-serif",
-          }}
-        >
-          <div style={{ fontSize: 42, fontWeight: 800, color: "#FFFFFF" }}>
-            Ringan. Aman. Tanpa Ribet.
-          </div>
-          <div style={{ marginTop: 12, fontSize: 24, color: "#FFE5D0" }}>
-            100% Lokal di HP Android Kamu
-          </div>
-          <div
-            style={{
-              marginTop: 22,
-              fontSize: 52,
-              fontWeight: 800,
-              color: "#FF9230",
-            }}
-          >
-            Coba D-Slim Sekarang
-          </div>
-          <div
-            style={{
-              marginTop: 36,
-              backgroundColor: "rgba(248,246,244,0.96)",
-              borderRadius: 999,
-              padding: "14px 32px",
-              display: "flex",
-              alignItems: "center",
-              gap: 14,
-            }}
-          >
-            <Img src={staticFile("img/cg.png")} style={{ height: 52 }} />
-          </div>
-        </AbsoluteFill>
-      )}
-
-      <CaptionBar text={scene.caption} />
+          {scene.caption}
+        </div>
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };
