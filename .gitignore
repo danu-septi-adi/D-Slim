@@ -1,0 +1,39 @@
+# Gradle & Android Build Outputs
+.gradle/
+build/
+app/build/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+captures/
+.externalNativeBuild/
+.cxx/
+*.keystore
+*.jks
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Node / Remotion
+node_modules/
+remotion-video/node_modules/
+remotion-video/out/
+
+# Temp & Secrets
+.env
+.env.*
+!.env.example
+*.log
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+tools/tts_segments/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

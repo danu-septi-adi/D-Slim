@@ -1,0 +1,104 @@
+<resources>
+    <string name="app_name">D-Slim</string>
+    <string name="notification_channel_name">Proses Kompresi Media</string>
+    <string name="notification_channel_desc">Menampilkan progres kompresi file media secara real-time di latar belakang.</string>
+
+    <!-- Dashboard -->
+    <string name="hero_subtitle">Peramping Ruang • Tanpa internet &amp; aman</string>
+    <string name="cd_guide">Panduan</string>
+    <string name="section_pick_title">1. Pilih File yang Ingin Dikecilkan</string>
+    <string name="btn_pick_folder">Pilih Folder</string>
+    <string name="btn_pick_media">Foto / Video</string>
+    <string name="btn_pick_docs">PDF, Dokumen, Musik &amp; ZIP</string>
+    <string name="supported_hint">Aman untuk Foto, Video, Musik, PDF (e-Meterai dilewati otomatis), Word/Excel/PPT, Komik CBZ, dan file ZIP/Teks.</string>
+    <string name="scanning_found">Memindai… %1$d file ditemukan</string>
+    <string name="scanning_folder">Sedang memindai folder…</string>
+
+    <string name="section_mode_title">2. Pilih Tingkat Penghematan</string>
+    <string name="mode_balanced_label">Aman / Seimbang</string>
+    <string name="mode_balanced_desc">Direkomendasikan: tampilan tetap tajam seperti asli, ukuran turun jauh.</string>
+    <string name="mode_max_label">Hemat Maksimal</string>
+    <string name="mode_max_desc">Menghemat ruang lebih banyak dengan sedikit penurunan detail halus.</string>
+    <string name="mode_ultra_label">Ultra Maksimal</string>
+    <string name="mode_ultra_desc">Kompresi ekstrem: Foto MB → KB kecil &amp; Video GB → MB (720p HEVC). Cocok untuk arsip &amp; ruang hampir penuh.</string>
+
+    <string name="estimate_title">Perkiraan Penghematan</string>
+    <string name="stat_file_count">Jumlah File</string>
+    <string name="stat_initial_size">Ukuran Awal</string>
+    <string name="stat_estimated_save">Perkiraan Hemat</string>
+    <string name="btn_start_compress">Mulai Kecilkan File</string>
+    <string name="btn_processing">Sedang Memproses…</string>
+    <string name="btn_find_duplicates">Cari File Kembar (Aman)</string>
+    <string name="btn_finding_duplicates">Mencari File Kembar…</string>
+
+    <string name="duplicates_title">File Kembar Ditemukan</string>
+    <string name="duplicates_desc">Ada %1$d file kembar (%2$s). 1 file tertua di setiap grup akan selalu disimpan.</string>
+    <string name="btn_delete_duplicates">Hapus File Kembar Dengan Aman</string>
+
+    <string name="progress_title">Sedang Memproses</string>
+    <string name="report_title">Selesai! Laporan Hasil</string>
+    <string name="stat_before">Sebelum</string>
+    <string name="stat_after">Sesudah</string>
+    <string name="stat_saved">Hemat</string>
+    <string name="report_counts">Berhasil: %1$d • Dilewati (sudah optimal): %2$d • Gagal: %3$d</string>
+
+    <string name="btn_review">Tinjau Hasil &amp; Hapus Asli (%1$d)</string>
+
+    <!-- Review -->
+    <string name="review_title">Tinjau &amp; Bandingkan</string>
+    <string name="cd_back">Kembali</string>
+    <string name="review_empty_title">Belum ada file yang perlu ditinjau</string>
+    <string name="review_empty_desc">Semua file asli Anda tetap aman sampai Anda menyetujui penghapusan.</string>
+    <string name="btn_delete_all_originals">Hapus Semua Asli (Hemat %1$s)</string>
+    <string name="label_original_size">Asli • %1$s</string>
+    <string name="label_new_size">Baru • %1$s</string>
+    <string name="label_before_size">Sebelum: %1$s</string>
+    <string name="label_after_size">Sesudah: %1$s</string>
+    <string name="badge_saved">Hemat %1$s (%2$s)</string>
+    <string name="btn_keep_original">Simpan Asli</string>
+    <string name="btn_delete_original">Hapus Asli</string>
+
+    <!-- Onboarding -->
+    <string name="btn_skip">Lewati</string>
+    <string name="btn_back">Kembali</string>
+    <string name="btn_next">Berikutnya</string>
+    <string name="btn_agree_continue">Setuju &amp; Lanjut</string>
+    <string name="btn_start_using">Mulai Pakai</string>
+    <string name="guide_header">Panduan Singkat</string>
+    <string name="disclaimer_checkbox">Saya memahami disclaimer di atas dan setuju melanjutkan ke pengaturan izin aplikasi.</string>
+
+    <string name="disc_1_badge">DISCLAIMER 1/3</string>
+    <string name="disc_1_title">100% Lokal &amp; Privasi Aman</string>
+    <string name="disc_1_desc">Semua proses kompresi, pemindaian duplikat, dan riwayat dilakukan sepenuhnya di perangkat Anda.</string>
+    <string name="disc_1_hi">Tidak ada foto, video, dokumen, atau metadata yang dikirim ke server/cloud.</string>
+
+    <string name="disc_2_badge">DISCLAIMER 2/3</string>
+    <string name="disc_2_title">File Asli Tidak Dihapus Otomatis</string>
+    <string name="disc_2_desc">D-Slim menyimpan hasil di staging, memvalidasi ukuran lebih kecil, lalu menunggu persetujuan Anda.</string>
+    <string name="disc_2_hi">Penghapusan file asli memakai dialog konfirmasi resmi Android (MediaStore Delete API).</string>
+
+    <string name="disc_3_badge">DISCLAIMER 3/3</string>
+    <string name="disc_3_title">Pengecualian &amp; Risiko File</string>
+    <string name="disc_3_desc">PDF bertanda tangan digital / e-Meterai otomatis dilewati. Mode lossy bisa sedikit mengurangi detail halus meski tetap tajam di mata manusia.</string>
+    <string name="disc_3_hi">Jangan gunakan pada file sistem, APK, atau database terenkripsi. Tetap simpan cadangan untuk file penting.</string>
+
+    <string name="tut_1_badge">PANDUAN 1/4</string>
+    <string name="tut_1_title">Pilih Folder atau File</string>
+    <string name="tut_1_desc">Gunakan Pilih Folder untuk memindai subfolder, Foto / Video untuk Photo Picker, atau tombol dokumen untuk PDF, Office, Musik &amp; ZIP.</string>
+    <string name="tut_1_hi">Mendukung JPG/PNG/WebP/HEIC, MP4/MOV/MKV, WAV/FLAC/MP3, PDF, DOCX/XLSX/PPTX, CBZ, ZIP, SVG, dsb.</string>
+
+    <string name="tut_2_badge">PANDUAN 2/4</string>
+    <string name="tut_2_title">Pilih Mode &amp; Cek Estimasi</string>
+    <string name="tut_2_desc">Pilih Aman / Seimbang untuk kualitas tajam atau Hemat Maksimal untuk ukuran terkecil. Perkiraan hemat tampil sebelum dimulai.</string>
+    <string name="tut_2_hi">Proses tetap berjalan aman di latar belakang dengan notifikasi progres real-time.</string>
+
+    <string name="tut_3_badge">PANDUAN 3/4</string>
+    <string name="tut_3_title">Cari File Kembar (0% Risiko)</string>
+    <string name="tut_3_desc">Saat memilih ≥ 2 file, tekan Cari File Kembar (SHA-256) untuk menemukan file yang 100% identik.</string>
+    <string name="tut_3_hi">1 file tertua di setiap grup akan selalu dipertahankan secara otomatis.</string>
+
+    <string name="tut_4_badge">PANDUAN 4/4</string>
+    <string name="tut_4_title">Tinjau Sebelum Hapus Asli</string>
+    <string name="tut_4_desc">Buka Tinjau &amp; Bandingkan untuk melihat foto asli vs hasil baru berdampingan lengkap dengan penghematannya.</string>
+    <string name="tut_4_hi">Pilih Simpan Asli atau Hapus Asli kapan saja sesuai keinginan Anda.</string>
+</resources>

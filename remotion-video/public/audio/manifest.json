@@ -1,0 +1,51 @@
+[
+  {
+    "id": "01_intro",
+    "file": "audio/01_intro.mp3",
+    "voice": "id-ID-GadisNeural",
+    "text": "Penyimpanan HP sering penuh? Kenalan sama Di-Slim, peramping file yang jalan langsung di HP kamu.",
+    "durationSec": 9.33
+  },
+  {
+    "id": "02_privacy",
+    "file": "audio/02_privacy.mp3",
+    "voice": "id-ID-GadisNeural",
+    "text": "Semua prosesnya lokal, jadi foto dan dokumen kamu nggak pernah dikirim ke server mana pun.",
+    "durationSec": 7.73
+  },
+  {
+    "id": "03_safety",
+    "file": "audio/03_safety.mp3",
+    "voice": "id-ID-GadisNeural",
+    "text": "File asli juga nggak langsung dihapus. Kamu tetap bisa cek hasilnya dulu sebelum memutuskan.",
+    "durationSec": 9.07
+  },
+  {
+    "id": "04_emeterai",
+    "file": "audio/04_emeterai.mp3",
+    "voice": "id-ID-GadisNeural",
+    "text": "Dokumen PDF yang punya tanda tangan digital atau e-Meterai otomatis dilewati biar tetap sah.",
+    "durationSec": 8.04
+  },
+  {
+    "id": "05_tutorial",
+    "file": "audio/05_tutorial.mp3",
+    "voice": "id-ID-GadisNeural",
+    "text": "Saat pertama buka, ada panduan singkat langsung di layar yang nunjukin fungsi tiap tombol.",
+    "durationSec": 7.61
+  },
+  {
+    "id": "06_ultra",
+    "file": "audio/06_ultra.mp3",
+    "voice": "id-ID-GadisNeural",
+    "text": "Kalau ruang sudah mepet, pilih mode Ultra Maksimal. Foto megabyte bisa jadi kilobyte, video gigabyte turun jadi megabyte.",
+    "durationSec": 11.83
+  },
+  {
+    "id": "07_outro",
+    "file": "audio/07_outro.mp3",
+    "voice": "id-ID-GadisNeural",
+    "text": "Di-Slim. Ringan, aman, dan tanpa ribet. Coba sekarang di HP Android kamu.",
+    "durationSec": 9.77
+  }
+]

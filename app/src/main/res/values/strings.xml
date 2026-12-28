@@ -1,0 +1,104 @@
+<resources>
+    <string name="app_name">D-Slim</string>
+    <string name="notification_channel_name">Media Compression Progress</string>
+    <string name="notification_channel_desc">Shows real-time background media compression progress.</string>
+
+    <!-- Dashboard -->
+    <string name="hero_subtitle">Storage Slimmer • Offline &amp; private</string>
+    <string name="cd_guide">Guide</string>
+    <string name="section_pick_title">1. Choose Files to Shrink</string>
+    <string name="btn_pick_folder">Pick Folder</string>
+    <string name="btn_pick_media">Photo / Video</string>
+    <string name="btn_pick_docs">PDF, Docs, Music &amp; ZIP</string>
+    <string name="supported_hint">Safe for Photos, Videos, Music, PDF (e-Meterai auto-skipped), Word/Excel/PPT, CBZ comics, and ZIP/Text files.</string>
+    <string name="scanning_found">Scanning… %1$d files found</string>
+    <string name="scanning_folder">Scanning folder…</string>
+
+    <string name="section_mode_title">2. Choose Saving Level</string>
+    <string name="mode_balanced_label">Safe / Balanced</string>
+    <string name="mode_balanced_desc">Recommended: stays sharp like the original while shrinking file size.</string>
+    <string name="mode_max_label">Max Saver</string>
+    <string name="mode_max_desc">Saves lots of space with a slight reduction in fine detail.</string>
+    <string name="mode_ultra_label">Ultra Max</string>
+    <string name="mode_ultra_desc">Extreme shrinking: MB photos → tiny KB &amp; GB videos → MB (720p HEVC). Best for archiving &amp; tight storage.</string>
+
+    <string name="estimate_title">Estimated Savings</string>
+    <string name="stat_file_count">Files</string>
+    <string name="stat_initial_size">Before</string>
+    <string name="stat_estimated_save">Est. Saved</string>
+    <string name="btn_start_compress">Start Shrinking</string>
+    <string name="btn_processing">Processing…</string>
+    <string name="btn_find_duplicates">Find Duplicate Files (Safe)</string>
+    <string name="btn_finding_duplicates">Searching Duplicates…</string>
+
+    <string name="duplicates_title">Duplicate Files Found</string>
+    <string name="duplicates_desc">Found %1$d extra copies (%2$s). The oldest file in each group is always kept.</string>
+    <string name="btn_delete_duplicates">Safely Remove Duplicates</string>
+
+    <string name="progress_title">Processing</string>
+    <string name="report_title">Done! Summary Report</string>
+    <string name="stat_before">Before</string>
+    <string name="stat_after">After</string>
+    <string name="stat_saved">Saved</string>
+    <string name="report_counts">Success: %1$d • Skipped (optimal): %2$d • Failed: %3$d</string>
+
+    <string name="btn_review">Review &amp; Delete Originals (%1$d)</string>
+
+    <!-- Review -->
+    <string name="review_title">Review &amp; Compare</string>
+    <string name="cd_back">Back</string>
+    <string name="review_empty_title">No files waiting for review</string>
+    <string name="review_empty_desc">All your original files stay safe until you approve deletion.</string>
+    <string name="btn_delete_all_originals">Delete All Originals (Save %1$s)</string>
+    <string name="label_original_size">Original • %1$s</string>
+    <string name="label_new_size">New • %1$s</string>
+    <string name="label_before_size">Before: %1$s</string>
+    <string name="label_after_size">After: %1$s</string>
+    <string name="badge_saved">Saved %1$s (%2$s)</string>
+    <string name="btn_keep_original">Keep Original</string>
+    <string name="btn_delete_original">Delete Original</string>
+
+    <!-- Onboarding -->
+    <string name="btn_skip">Skip</string>
+    <string name="btn_back">Back</string>
+    <string name="btn_next">Next</string>
+    <string name="btn_agree_continue">Agree &amp; Continue</string>
+    <string name="btn_start_using">Get Started</string>
+    <string name="guide_header">Quick Guide</string>
+    <string name="disclaimer_checkbox">I understand the disclaimer above and agree to continue to app permissions.</string>
+
+    <string name="disc_1_badge">DISCLAIMER 1/3</string>
+    <string name="disc_1_title">100% Local &amp; Private</string>
+    <string name="disc_1_desc">All compression, duplicate scanning, and history storage happen entirely on your device.</string>
+    <string name="disc_1_hi">No photos, videos, documents, or metadata are ever sent to any server.</string>
+
+    <string name="disc_2_badge">DISCLAIMER 2/3</string>
+    <string name="disc_2_title">Originals Are Never Auto-Deleted</string>
+    <string name="disc_2_desc">D-Slim writes to staging first, checks the file is actually smaller, and waits for your approval.</string>
+    <string name="disc_2_hi">Deletion uses the official Android confirmation dialog (MediaStore Delete API).</string>
+
+    <string name="disc_3_badge">DISCLAIMER 3/3</string>
+    <string name="disc_3_title">Exclusions &amp; File Safety</string>
+    <string name="disc_3_desc">Signed PDFs and e-Meterai are automatically skipped. Lossy mode may slightly reduce fine details while staying sharp to the eye.</string>
+    <string name="disc_3_hi">Never use on system files, APKs, or encrypted databases. Keep backups of critical files.</string>
+
+    <string name="tut_1_badge">GUIDE 1/4</string>
+    <string name="tut_1_title">Pick a Folder or Files</string>
+    <string name="tut_1_desc">Use Pick Folder to scan subfolders, Photo / Video for the Photo Picker, or the documents button for PDF, Office, Audio &amp; ZIP.</string>
+    <string name="tut_1_hi">Supports JPG/PNG/WebP/HEIC, MP4/MOV/MKV, WAV/FLAC/MP3, PDF, DOCX/XLSX/PPTX, CBZ, ZIP, SVG &amp; more.</string>
+
+    <string name="tut_2_badge">GUIDE 2/4</string>
+    <string name="tut_2_title">Choose Mode &amp; Check Estimate</string>
+    <string name="tut_2_desc">Pick Safe / Balanced for identical visual quality or Max Saver for the smallest size. See estimated savings before starting.</string>
+    <string name="tut_2_hi">Compression runs safely in the background with a real-time progress notification.</string>
+
+    <string name="tut_3_badge">GUIDE 3/4</string>
+    <string name="tut_3_title">Find Duplicates (0% Quality Risk)</string>
+    <string name="tut_3_desc">When 2 or more files are selected, tap Find Duplicate Files (SHA-256) to detect 100% identical copies.</string>
+    <string name="tut_3_hi">The oldest copy in every group is always preserved automatically.</string>
+
+    <string name="tut_4_badge">GUIDE 4/4</string>
+    <string name="tut_4_title">Review Before Deleting Originals</string>
+    <string name="tut_4_desc">Open Review &amp; Compare to inspect original vs compressed photos side by side with exact savings.</string>
+    <string name="tut_4_hi">Choose Keep Original or Delete Original anytime with zero pressure.</string>
+</resources>
