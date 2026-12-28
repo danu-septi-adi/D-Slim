@@ -2,50 +2,64 @@
   {
     "id": "01_intro",
     "file": "audio/01_intro.mp3",
-    "text": "Memori HP penuh terus? Nih, kenalin Di-Slim, biar storage lega lagi.",
-    "durationSec": 6.456,
-    "durationFrames": 198
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+10%",
+    "pitch": "-6Hz",
+    "durationSec": 7.272,
+    "durationFrames": 223
   },
   {
     "id": "02_privacy",
     "file": "audio/02_privacy.mp3",
-    "text": "Semuanya diproses di HP, jadi file kamu nggak keluar ke server mana pun.",
-    "durationSec": 5.256,
-    "durationFrames": 162
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+10%",
+    "pitch": "-6Hz",
+    "durationSec": 7.032,
+    "durationFrames": 216
   },
   {
     "id": "03_safety",
     "file": "audio/03_safety.mp3",
-    "text": "File asli nggak langsung kehapus kok, kamu cek dulu baru putusin.",
-    "durationSec": 4.896,
-    "durationFrames": 151
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+10%",
+    "pitch": "-6Hz",
+    "durationSec": 5.808,
+    "durationFrames": 179
   },
   {
     "id": "04_emeterai",
     "file": "audio/04_emeterai.mp3",
-    "text": "PDF yang ada e-Meterai atau tanda tangan digital otomatis aman, dilewatin.",
-    "durationSec": 5.904,
-    "durationFrames": 182
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+10%",
+    "pitch": "-6Hz",
+    "durationSec": 5.304,
+    "durationFrames": 164
   },
   {
     "id": "05_tutorial",
     "file": "audio/05_tutorial.mp3",
-    "text": "Pas pertama buka ada panduan singkat langsung di layar, gampang banget.",
-    "durationSec": 4.848,
-    "durationFrames": 150
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+10%",
+    "pitch": "-6Hz",
+    "durationSec": 6.456,
+    "durationFrames": 198
   },
   {
     "id": "06_ultra",
     "file": "audio/06_ultra.mp3",
-    "text": "Kalau butuh ekstrem, pakai Ultra Maksimal. Foto mega jadi kilo, video giga jadi mega.",
-    "durationSec": 8.04,
-    "durationFrames": 246
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+10%",
+    "pitch": "-6Hz",
+    "durationSec": 7.92,
+    "durationFrames": 242
   },
   {
     "id": "07_outro",
     "file": "audio/07_outro.mp3",
-    "text": "Di-Slim. Simpel, aman, HP enteng lagi. Cobain sekarang.",
-    "durationSec": 7.152,
-    "durationFrames": 219
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+10%",
+    "pitch": "-6Hz",
+    "durationSec": 6.888,
+    "durationFrames": 211
   }
 ]
