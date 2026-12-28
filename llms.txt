@@ -1,0 +1,21 @@
+# D-Slim
+
+> Aplikasi Android offline-first untuk mengecilkan ukuran foto, video, audio, PDF, dokumen Office, dan arsip ZIP langsung di perangkat tanpa server.
+
+## Informasi Utama
+- Website: https://d-slim.is-fast.my.id/
+- Repository & Rilis APK: https://github.com/danu-septi-adi/D-Slim
+- Pengembang: danu-septi-adi & examinis-heaven
+- Platform: Android 8.0+ (API 26+)
+
+## Fitur Kunci
+- 100% lokal / offline tanpa pengiriman file ke cloud.
+- Mode penghematan: Aman / Seimbang, Hemat Maksimal, dan Ultra Maksimal (foto MB ke KB, video GB ke MB 720p HEVC).
+- Perlindungan file asli: hasil disimpan sementara di staging, divalidasi lebih kecil, dan penghapusan asli hanya lewat dialog konfirmasi resmi Android.
+- Proteksi dokumen resmi: PDF bertanda tangan digital / e-Meterai otomatis dilewati.
+- Pencari file kembar (SHA-256) dengan selalu menyimpan 1 file tertua.
+- Multi-bahasa otomatis mengikuti sistem Android (Bahasa Indonesia & English).
+
+## Kebijakan Privasi & Dukungan
+- Tidak ada iklan, tidak ada pelacakan pengguna, dan tidak ada pengumpulan data pribadi.
+- Laporan bug & permintaan fitur: https://github.com/danu-septi-adi/D-Slim/issues
