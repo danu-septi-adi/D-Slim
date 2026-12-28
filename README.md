@@ -1,75 +1,77 @@
 <div align="center">
 
-<img src="app_logo_master.png" width="118" alt="D-Slim Logo" />
+<img src="app_logo_master.png" width="112" alt="Logo D-Slim" />
 
 # D-Slim
 
-**Peramping ruang penyimpanan Android — 100% offline, tanpa server, dan file asli tetap aman.**
+Aplikasi Android untuk mengecilkan ukuran file langsung di HP, tanpa internet dan tanpa menghapus file asli secara otomatis.
 
 <p>
-  <a href="https://d-slim.is-fast.my.id/"><img src="https://img.shields.io/badge/Website-d--slim.is--fast.my.id-E85D04?style=for-the-badge" alt="Website" /></a>
-  <a href="https://github.com/danu-septi-adi/D-Slim/releases/latest"><img src="https://img.shields.io/github/v/release/danu-septi-adi/D-Slim?color=1F1A17&style=for-the-badge" alt="Latest Release" /></a>
-  <a href="https://github.com/danu-septi-adi/D-Slim/releases"><img src="https://img.shields.io/github/downloads/danu-septi-adi/D-Slim/total?color=E85D04&style=for-the-badge" alt="Total Downloads" /></a>
+  <strong>Bahasa Indonesia</strong> · <a href="README.en.md">English</a>
 </p>
 
 <p>
-  <a href="#kenapa-saya-membuat-d-slim">Cerita</a> ·
-  <a href="#preview-aplikasi">Preview UI</a> ·
-  <a href="#efektivitas--benchmark">Benchmark</a> ·
-  <a href="#bisnis-proses--alur-kerja">Bisnis Proses</a> ·
+  <a href="https://d-slim.is-fast.my.id/"><img src="https://img.shields.io/badge/Website-d--slim.is--fast.my.id-E85D04?style=for-the-badge" alt="Website" /></a>
+  <a href="https://github.com/danu-septi-adi/D-Slim/releases/latest"><img src="https://img.shields.io/github/v/release/danu-septi-adi/D-Slim?color=1F1A17&style=for-the-badge" alt="Rilis Terbaru" /></a>
+  <a href="https://github.com/danu-septi-adi/D-Slim/releases"><img src="https://img.shields.io/github/downloads/danu-septi-adi/D-Slim/total?color=E85D04&style=for-the-badge" alt="Total Unduhan" /></a>
+</p>
+
+<p>
+  <a href="#kenapa-saya-bikin-d-slim">Cerita</a> ·
+  <a href="#tampilan-aplikasi">Tampilan</a> ·
+  <a href="#perkiraan-penghematan">Benchmark</a> ·
+  <a href="#alur-kerja">Alur Kerja</a> ·
   <a href="#hasil-pengujian">Hasil Test</a> ·
-  <a href="https://github.com/danu-septi-adi/D-Slim/issues">Lapor Bug / Fitur</a>
+  <a href="https://github.com/danu-septi-adi/D-Slim/issues">Lapor Bug</a>
 </p>
 
 </div>
 
 ---
 
-## Kenapa Saya Membuat D-Slim
+## Kenapa saya bikin D-Slim
 
-Jujur, aplikasi ini lahir dari kondisi nyata yang saya alami sendiri.
+Aplikasi ini berawal dari masalah saya sendiri.
 
-Lagi nganggur, uang tipis, dan HP cuma satu. HP itu dipakai buat semuanya: nyimpan CV, PDF lamaran, foto KTP dan dokumen, chat HRD, aktivitas harian, sampai hiburan nge-game biar pikiran tetap waras.
+Saya lagi nganggur, uang tipis, dan HP cuma satu. HP itu dipakai buat semua hal: nyimpan CV, PDF lamaran kerja, foto KTP, chat HRD, kebutuhan harian, sampai main game buat hiburan.
 
-Masalahnya satu: **storage cepat banget penuh**. Mau hapus file lamaran nggak berani karena masih dibutuhin. Mau beli HP baru atau langganan cloud jelas belum ada dananya. Dan kalau memori HP sudah mentok merah, HP ikut lemot — apalagi buat nge-game, patah-patah terus.
+Masalahnya, memori HP cepat penuh. File lamaran nggak berani saya hapus karena masih dipakai. Beli HP baru atau langganan cloud juga belum ada uangnya. Begitu storage mepet, HP mulai lemot dan main game jadi patah-patah.
 
-Dari situ kepikiran: *gimana caranya ngecilin ukuran foto, video, PDF, dan dokumen langsung di HP tanpa internet, tanpa kirim file ke server orang, dan tanpa risiko file penting hilang?*
-
-Jadilah **D-Slim**. Dibuat buat diri sendiri dulu, lalu dibagikan gratis biar siapa pun yang punya masalah serupa bisa lega lagi ruang penyimpanannya.
+Jadi saya bikin **D-Slim**: alat buat ngecilin ukuran foto, video, PDF, dan dokumen langsung di HP tanpa kirim file ke server mana pun, dan tanpa langsung menghapus file aslinya. Awalnya buat dipakai sendiri, sekarang saya taruh di sini gratis siapa tahu ada yang butuh juga.
 
 ---
 
-## Preview Aplikasi
+## Tampilan aplikasi
 
 <div align="center">
 <table>
   <tr>
-    <td align="center"><img src="showcase/screenshots/01_disclaimer_privacy.png" width="165" alt="Privasi Lokal" /><br/><sub><b>Privasi 100% Lokal</b></sub></td>
-    <td align="center"><img src="showcase/screenshots/02_disclaimer_safety.png" width="165" alt="File Asli Aman" /><br/><sub><b>File Asli Aman</b></sub></td>
-    <td align="center"><img src="showcase/screenshots/03_disclaimer_emeterai.png" width="165" alt="Proteksi e-Meterai" /><br/><sub><b>Proteksi e-Meterai</b></sub></td>
+    <td align="center"><img src="showcase/screenshots/01_disclaimer_privacy.png" width="165" alt="Privasi Lokal" /><br/><sub>Privasi lokal</sub></td>
+    <td align="center"><img src="showcase/screenshots/02_disclaimer_safety.png" width="165" alt="File Asli Aman" /><br/><sub>File asli aman</sub></td>
+    <td align="center"><img src="showcase/screenshots/03_disclaimer_emeterai.png" width="165" alt="Proteksi e-Meterai" /><br/><sub>Proteksi e-Meterai</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="showcase/screenshots/04_live_tutorial_step1.png" width="165" alt="Panduan Langkah 1" /><br/><sub><b>Panduan Langsung (1)</b></sub></td>
-    <td align="center"><img src="showcase/screenshots/05_live_tutorial_step4.png" width="165" alt="Panduan Langkah 2" /><br/><sub><b>Panduan Anti-Tertindih</b></sub></td>
-    <td align="center"><img src="showcase/screenshots/06_dashboard.png" width="165" alt="Dashboard Utama" /><br/><sub><b>Beranda D-Slim</b></sub></td>
+    <td align="center"><img src="showcase/screenshots/04_live_tutorial_step1.png" width="165" alt="Panduan Langkah 1" /><br/><sub>Panduan langsung (1)</sub></td>
+    <td align="center"><img src="showcase/screenshots/05_live_tutorial_step4.png" width="165" alt="Panduan Langkah 2" /><br/><sub>Panduan langsung (2)</sub></td>
+    <td align="center"><img src="showcase/screenshots/06_dashboard.png" width="165" alt="Beranda D-Slim" /><br/><sub>Beranda D-Slim</sub></td>
   </tr>
 </table>
 </div>
 
 ---
 
-## Efektivitas &amp; Benchmark
+## Perkiraan penghematan
 
-> Angka di bawah adalah **simulasi benchmark rata-rata** per mode. Hasil nyata bergantung pada karakteristik file sumber. Jika hasil kompresi tidak lebih kecil, D-Slim otomatis menghapus file sementara dan mempertahankan file asli.
+Angka di bawah ini adalah simulasi rata-rata per mode. Hasil di HP kamu bisa berbeda tergantung isi dan ukuran file aslinya. Kalau hasil kompresi ternyata sama besar atau lebih besar, file sementara langsung dibuang dan file asli tetap utuh.
 
-| Mode | Tujuan | Estimasi Foto | Estimasi Video | Estimasi Audio | Estimasi PDF Scan | Total Simulasi |
+| Mode | Cocok untuk | Foto | Video | Audio | PDF scan | Total simulasi |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Aman / Seimbang** | Kualitas tajam seperti asli | `-50%` | `-55%` | `-73%` | `-56%` | `208.8 MB → 88.5 MB (-57.6%)` |
-| **Hemat Maksimal** | Ruang lebih lega | `-60%` | `-65%` | `-78%` | `-65%` | `208.8 MB → 70.5 MB (-66.2%)` |
-| **Ultra Maksimal** | Arsip / ruang hampir penuh | **MB → KB** (`-90%`) | **GB → MB** (`-86%`) | `-85%` | `-82%` | `1.29 GB → 185 MB (-85.7%)` |
+| **Aman / Seimbang** | Pemakaian harian, tampilan tetap tajam | `-50%` | `-55%` | `-73%` | `-56%` | `208.8 MB -> 88.5 MB (-57.6%)` |
+| **Hemat Maksimal** | Saat memori mulai sempit | `-60%` | `-65%` | `-78%` | `-65%` | `208.8 MB -> 70.5 MB (-66.2%)` |
+| **Ultra Maksimal** | Arsip atau kondisi darurat | `MB -> KB` (`-90%`) | `GB -> MB` (`-86%`) | `-85%` | `-82%` | `1.29 GB -> 185 MB (-85.7%)` |
 
 <details>
-<summary><b>📊 Klik untuk melihat 3 Grafik Visualisasi Lengkap</b></summary>
+<summary><b>Lihat grafik perbandingan 3 mode</b></summary>
 <br/>
 <div align="center">
   <img src="showcase/screenshots/07_effectiveness_chart.png" width="280" alt="Mode Aman" />
@@ -80,79 +82,80 @@ Jadilah **D-Slim**. Dibuat buat diri sendiri dulu, lalu dibagikan gratis biar si
 
 ---
 
-## Bisnis Proses &amp; Alur Kerja
+## Alur kerja
 
 ```mermaid
 flowchart TD
-    A["Buka D-Slim"] --> B["Disclaimer 3-Step (Wajib Setuju)"]
-    B --> C["Izin Media &amp; Notifikasi Android"]
-    C --> D["Panduan Interaktif Langsung di Layar (Bisa Dilewati)"]
-    D --> E{"Pilih Aksi"}
-    E -->|"Pilih Folder / File"| F["Scan Cepat via DocumentsContract"]
-    F --> G["Pilih Mode: Aman / Hemat / Ultra Maksimal"]
-    G --> H["CompressionWorker (Foreground Service)"]
-    H --> I{"Cek Keamanan\n(e-Meterai / Hasil >= Asli?)"}
-    I -->|"Ya"| J["Hapus Staging &amp; Pertahankan Asli"]
-    I -->|"Tidak"| K["Salin EXIF &amp; Simpan ke MediaStore"]
-    K --> L["Layar Tinjau (Bandingkan Asli vs Baru)"]
-    L --> M{"Keputusan User"}
-    M -->|"Simpan Asli"| N["Status: KEPT_ORIGINAL"]
-    M -->|"Hapus Asli"| O["Konfirmasi Resmi Android (Delete API)"]
+    A["Buka D-Slim"] --> B["Disclaimer 3 slide"]
+    B --> C["Izin media dan notifikasi"]
+    C --> D["Panduan singkat di layar (bisa dilewati)"]
+    D --> E{"Pilih menu"}
+    E -->|"Pilih folder atau file"| F["Scan cepat (DocumentsContract)"]
+    F --> G["Pilih mode kompresi"]
+    G --> H["Proses di background (WorkManager)"]
+    H --> I{"PDF bertanda tangan atau hasil >= asli?"}
+    I -->|"Ya"| J["Buang hasil sementara, simpan asli"]
+    I -->|"Tidak"| K["Salin EXIF, simpan ke MediaStore"]
+    K --> L["Layar Tinjau (bandingkan sebelum dan sesudah)"]
+    L --> M{"Pilihan kamu"}
+    M -->|"Simpan asli"| N["Status: KEPT_ORIGINAL"]
+    M -->|"Hapus asli"| O["Dialog konfirmasi Android (Delete API)"]
 ```
 
 <details>
-<summary><b>🛡️ Lihat Aturan Keamanan (Zero Data Loss) &amp; Format Didukung</b></summary>
+<summary><b>Aturan keamanan dan format yang didukung</b></summary>
 
-### Aturan Keamanan
-1. **100% Offline**: Tidak ada upload foto, video, dokumen, atau metadata ke server.
-2. **Staging Terlebih Dahulu**: File asli tidak pernah disentuh sebelum hasil tervalidasi lebih kecil.
-3. **Proteksi Dokumen Resmi**: PDF yang mengandung tanda tangan digital atau e-Meterai (`/ByteRange`, `/Sig`, `/DocMDP`, `/adbe.pkcs7`, `/ETSI.CAdES`) otomatis dilewati.
-4. **Metadata Terjaga**: Tanggal pengambilan, GPS, orientasi EXIF, serta urutan galeri (`DATE_TAKEN`/`DATE_MODIFIED`) tetap utuh.
-5. **Pencari File Kembar (SHA-256)**: Filter cepat 3 tahap (`size` → `64 KB` → `full SHA-256`), selalu menyimpan **1 file tertua**.
-6. **Daftar Hitam**: `.apk`, `.aab`, `.xapk`, database terenkripsi (`.crypt14/.crypt15`), dan file sistem tidak pernah diproses.
+### Aturan keamanan
+- Semua proses jalan lokal di perangkat, tidak ada file yang dikirim keluar.
+- File hasil ditulis ke folder sementara (staging) dulu sampai ukurannya dipastikan lebih kecil.
+- PDF yang memuat tanda tangan digital atau e-Meterai (`/ByteRange`, `/Sig`, `/DocMDP`, `/adbe.pkcs7`, `/ETSI.CAdES`) otomatis dilewati.
+- Metadata tanggal foto, GPS, orientasi EXIF, dan urutan galeri (`DATE_TAKEN`, `DATE_MODIFIED`) ikut disalin.
+- Fitur cari file kembar memakai hash SHA-256 tiga tahap (ukuran, 64 KB pertama, lalu hash penuh) dan selalu menyisakan satu file tertua.
+- File `.apk`, `.aab`, `.xapk`, database terenkripsi (`.crypt14`, `.crypt15`), dan file sistem dilewati.
 
-### Format Didukung
-- **Gambar**: `JPG, JPEG, PNG, BMP, WebP, HEIC, HEIF, AVIF, TIF, TIFF` → WebP native.
-- **Video**: `MP4, MOV, MKV, AVI, 3GP, WMV, WebM, FLV, M4V, TS` → H.265/HEVC (Media3 Transformer).
-- **Audio**: `WAV, FLAC, MP3, AAC, M4A, OGG, Opus, WMA, AMR, AIFF` → AAC (`.m4a`).
-- **PDF**: `.pdf` (proteksi e-Meterai + adapter opsional `qpdf` lossless).
-- **Dokumen &amp; eBook ZIP**: `DOCX, XLSX, PPTX, ODT, ODS, ODP, EPUB, CBZ, KMZ, ORA`.
-- **Arsip &amp; Teks/Data**: `ZIP, TXT, CSV, JSON, XML, LOG, SVG, MD, HTML, SQL, YAML`.
+### Format yang didukung
+- **Gambar**: `JPG, JPEG, PNG, BMP, WebP, HEIC, HEIF, AVIF, TIF, TIFF` ke WebP.
+- **Video**: `MP4, MOV, MKV, AVI, 3GP, WMV, WebM, FLV, M4V, TS` ke H.265/HEVC (Media3 Transformer).
+- **Audio**: `WAV, FLAC, MP3, AAC, M4A, OGG, Opus, WMA, AMR, AIFF` ke AAC (`.m4a`).
+- **PDF**: `.pdf` (cek e-Meterai otomatis, siap pakai adapter opsional `qpdf` lossless).
+- **Dokumen & eBook berbasis ZIP**: `DOCX, XLSX, PPTX, ODT, ODS, ODP, EPUB, CBZ, KMZ, ORA`.
+- **Arsip & teks**: `ZIP, TXT, CSV, JSON, XML, LOG, SVG, MD, HTML, SQL, YAML`.
 
-Dokumen bisnis proses lengkap tersedia di [BUSINESS_PROCESS.md](BUSINESS_PROCESS.md).
+Rincian lengkap ada di [BUSINESS_PROCESS.md](BUSINESS_PROCESS.md).
 
 </details>
 
 ---
 
-## Hasil Pengujian
+## Hasil pengujian
 
-Diujikan langsung pada perangkat Android fisik (`720×1612`, Android 13+) melalui ADB:
+Diuji di HP Android fisik (`720x1612`, Android 13+) lewat ADB:
 
 | Pengujian | Status | Catatan |
 | :--- | :---: | :--- |
-| Build Gradle Debug (`assembleDebug`, Kotlin 2.0 + KSP + Compose) | ✅ Lulus | `0 error`, APK debug `~19.98 MB` |
-| Disclaimer 3-Step (Full-screen + Animasi Tersinkronisasi) | ✅ Lulus | Checkbox wajib aktif sebelum dialog izin |
-| Izin Runtime &amp; Multi-Language (`values/` EN + `values-in/` ID) | ✅ Lulus | Mengikuti bahasa sistem Android |
-| Live Spotlight Tutorial (Auto-scroll + Anti-tertindih) | ✅ Lulus | Tooltip pindah otomatis ke atas saat target di bawah |
-| Mode Full-Screen (*Immersive Sticky*) | ✅ Lulus | Status bar &amp; nav bar tersembunyi sampai ditarik |
-| Pemindai Folder Cepat (`DocumentsContract`) | ✅ Lulus | Menggantikan `DocumentFile` (1 query/folder) |
-| Deploy Landing Page + SEO (`Googlebot-Image/1.0`) | ✅ Lulus | `11/11` endpoint `HTTP 200`, Cloudflare purged |
-| Rilis GitHub + API Live Download Count | ✅ Lulus | `v0.1.0` aktif (`D-Slim-v0.1.0.apk`) |
+| Build Gradle debug (`assembleDebug`) | Lulus | Tanpa error compile, APK debug `~19.98 MB` |
+| Disclaimer 3 slide (full-screen) | Lulus | Tombol lanjut aktif setelah checkbox dicentang |
+| Izin runtime & bahasa otomatis (`values/` EN, `values-in/` ID) | Lulus | Ikut bahasa sistem Android |
+| Panduan interaktif langsung di layar | Lulus | Kotak penjelasan otomatis pindah agar tidak menutupi kartu target |
+| Layar penuh (*immersive sticky*) | Lulus | Status bar dan navigation bar sembunyi sampai ditarik |
+| Scan folder via `DocumentsContract` | Lulus | Jauh lebih cepat dibanding `DocumentFile` |
+| Web landing page + SEO (`Googlebot-Image/1.0`) | Lulus | 11/11 URL merespons `HTTP 200`, cache Cloudflare sudah di-purge |
+| Rilis GitHub + hitung unduhan otomatis | Lulus | `v0.1.0` aktif (`D-Slim-v0.1.0.apk`) |
 
 ---
 
-## Unduh &amp; Kontribusi
+## Unduh dan masukan
 
-- 🌐 **Website Resmi**: https://d-slim.is-fast.my.id/
-- 📦 **Unduh APK Terbaru**: https://github.com/danu-septi-adi/D-Slim/releases/latest
-- 🐞 **Laporkan Bug**: [Buat Laporan Bug](https://github.com/danu-septi-adi/D-Slim/issues/new?template=bug_report.md&labels=bug)
-- ✨ **Request Fitur Baru**: [Ajukan Fitur](https://github.com/danu-septi-adi/D-Slim/issues/new?template=feature_request.md&labels=enhancement)
+- Website: https://d-slim.is-fast.my.id/
+- Unduh APK terbaru: https://github.com/danu-septi-adi/D-Slim/releases/latest
+- Video pengenalan (dengan suara narator): https://d-slim.is-fast.my.id/d-slim-intro.mp4
+- [Laporkan bug](https://github.com/danu-septi-adi/D-Slim/issues/new?template=bug_report.md&labels=bug)
+- [Usulkan fitur baru](https://github.com/danu-septi-adi/D-Slim/issues/new?template=feature_request.md&labels=enhancement)
 
 <details>
-<summary><b>🎬 Info Video Pengenalan (Remotion + Voiceover TTS)</b></summary>
+<summary><b>Catatan video Remotion</b></summary>
 
-Project video berada di folder `remotion-video/` (`720×1280`, 30 FPS) lengkap dengan 7 klip narasi Indonesia natural (`id-ID-GadisNeural`) di `remotion-video/public/audio/`.
+File sumber video ada di `remotion-video/` (`720x1280`, 30 FPS) memakai 7 klip narasi bahasa Indonesia (`id-ID-GadisNeural`) di `remotion-video/public/audio/`.
 
 ```bash
 cd remotion-video
@@ -165,6 +168,6 @@ npm run render
 ---
 
 <div align="center">
-  <img src="logo_CG_oktagon.png" height="28" alt="CG Logo" /><br/>
-  <sub>Dibuat oleh <b>danu-septi-adi</b> berkolaborasi dengan <b>examinis-heaven</b></sub>
+  <img src="logo_CG_oktagon.png" height="28" alt="Logo CG" /><br/>
+  <sub>Dibuat oleh <b>danu-septi-adi</b> bersama <b>examinis-heaven</b></sub>
 </div>

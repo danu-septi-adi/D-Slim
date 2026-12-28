@@ -1,12 +1,12 @@
 ---
-name: Request Fitur Baru
-about: Usulkan fitur, format file, atau peningkatan tampilan untuk D-Slim
+name: Usulan Fitur
+about: Minta format file baru, mode kompresi, atau perbaikan tampilan D-Slim
 title: "[Fitur] "
 labels: enhancement
 ---
 
-## Fitur yang Diinginkan
-Jelaskan fitur yang menurut Anda akan membantu.
+## Fitur yang kamu butuhkan
+Jelaskan singkat fitur atau perubahan yang diinginkan.
 
-## Alasan / Manfaat
-Kenapa fitur ini berguna bagi pengguna D-Slim?
+## Kenapa ini membantu?
+Ceritakan situasi pemakaiannya di HP kamu.
